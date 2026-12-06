@@ -1137,4 +1137,4 @@ started = true;
 document.body.classList.add("ready");
 setTimeout(() => $("#loader").remove(), 900);
 if (!applyHash()) { if (!sessionStorage.getItem("cf_seen")) { sessionStorage.setItem("cf_seen", 1); viewAt(HOME, 63, 33, 640); } }
-window.__cf = { THREE, scene, camera, controls, setMode, openPoi, gtaShot, viewAt, W, state, applyProfile };   // console debugging
+window.__cf = { THREE, scene, camera, controls, renderer, snapshot, setMode, openPoi, gtaShot, viewAt, W, state, applyProfile };   // console debugging

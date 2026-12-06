@@ -1,117 +1,116 @@
 # A Cement Factory
 
-### A real cement plant I found in GTA VI
+**An interactive 3D cement plant and a field guide to how cement is made.**
 
-**An interactive 3D cement plant you can fly around, and a guide to how cement is made.**
-It's modelled on the CEMEX Brooksville South plant in Florida and built entirely from satellite images and public photos, with Claude.
+Explore a complete dry-process cement plant in your browser: quarry to kiln to silo to truck. Click any piece of equipment to see what it does, follow the material as it moves through the plant, and read the chemistry behind each step.
 
-**▶ Live site: https://sdev4268.github.io/a-cement-factory/**
+**▶ Open the plant: https://sdev4268.github.io/a-cement-factory/**
 
-Made by **Dev Sharma · ChemE Simplified**. [LinkedIn](https://www.linkedin.com/in/sdevcheme) · [chemesimplified@gmail.com](mailto:chemesimplified@gmail.com)
+![The plant at golden hour](viewer/assets/img/hero_golden.jpg)
 
-| What I saw in GTA VI (Balsero) | What the model became (Blender Cycles) |
-|---|---|
-| ![GTA VI gameplay frame](viewer/assets/img/gta6_frame.jpg) | ![Cycles render](viewer/assets/img/hero_golden.jpg) |
+The model is based on the CEMEX Brooksville South plant in Florida, a two-line plant producing roughly 1.5 million tonnes of cement a year.
 
-## The story
+---
 
-I was watching a GTA VI gameplay stream and spotted columns and emission plumes on the skyline. I paused to work out where I was.
+## How a cement plant works
 
-GTA VI's map is based on Florida, and I was in the **Balsero** region. There's an industrial park there, similar to a few real industrial sites in Florida. The plant I was looking at reminded me most of the **CEMEX Brooksville South cement plant**.
+Cement starts as rock and leaves as a powder. In between, it is crushed, blended, ground, heated to about 1,450 °C, cooled and ground again. The plant does this continuously, around the clock.
 
-I opened it in Google Earth Pro and realised it could be understood, and built. I gave Claude satellite views of the site, real-life photos people had posted online (shout-out to my dude **Don Dyer**), and some basic information about the plant. Claude came up with a working 3D model of the whole cement plant.
+| # | Step | What happens | Main equipment |
+|---|---|---|---|
+| 1 | Quarrying & crushing | Limestone is blasted, hauled and crushed to fist size | Primary crusher |
+| 2 | Conveying | A long belt carries crushed rock from the quarry to the plant | Overland conveyor, transfer tower |
+| 3 | Storage & pre-blending | Rock is stacked in long layered piles so the chemistry evens out | Blending hall, raw storage shed |
+| 4 | Raw grinding | Limestone and correctives are dried and ground into a fine **raw meal** | Raw mills, raw meal silos, baghouse |
+| 5 | Preheating & calcining | Raw meal falls through cyclones against hot kiln gas; most of the limestone releases its CO₂ here | Cyclone preheater towers, precalciner |
+| 6 | Clinkering | The meal partly melts in the rotary kiln and forms **clinker** nodules | Rotary kilns, main burners |
+| 7 | Cooling | Air quenches the clinker; the hot air goes back to the kiln as combustion air | Grate coolers, cooler fans |
+| 8 | Clinker storage | Cooled clinker is stored before grinding | Clinker silo |
+| 9 | Fuel preparation | Coal arrives by rail, is stored, dried and ground to feed the burners | Rail siding, coal shed, coal mill |
+| 10 | Cement grinding | Clinker is ground with about 5% gypsum into finished cement | Finish mills |
+| 11 | Cement storage | Different cement grades are kept in separate silos | Cement silos |
+| 12 | Dispatch | Bulk tankers load under the silos and leave by road | Bulk loading terminal |
+| 13 | Gas cleaning & stacks | Kiln gas is cooled, filtered and released through the main stack | Fans, ducts, filters, main stack |
+| 14 | Dust collection & utilities | Every transfer point is de-dusted; water and power keep the plant running | Dust collectors, fire water tank, substation |
 
-I ran it in Blender, improved the visibility, shadows and sky, and tuned it as close as I could to what I saw in the gameplay. Then I baked the Cycles lighting into this web viewer so you can fly around it yourself.
+### The chemistry in four lines
 
-It's crazy how far satellite images alone get you with models like this. **What if we had an entire engineering-docs suite?** That's next time. Stay tuned.
+| Where | Reaction | Temperature |
+|---|---|---|
+| Calciner | CaCO₃ → CaO + CO₂ | 800–900 °C |
+| Kiln | 2CaO + SiO₂ → Ca₂SiO₄ (belite) | 900–1,200 °C |
+| Kiln, in the melt | Ca₂SiO₄ + CaO → Ca₃SiO₅ (alite, the main strength mineral) | 1,250–1,450 °C |
+| In your concrete | 2Ca₃SiO₅ + 6H₂O → C-S-H gel + 3Ca(OH)₂ | Ambient, hours to years |
 
-## What's in the viewer
+The site covers every reaction in full: clay dehydroxylation, the four clinker phases, combustion, sulfur capture, NOx reduction (SNCR), and the hydration reactions that make concrete set and harden.
 
-- **Free camera** in three modes:
-  - **Orbit:** zoom to cursor, pan the ground with WASD, and double-click to move the pivot.
-  - **Fly:** WASD + mouse look, Shift to sprint.
-  - **Map:** top-down, like a game map.
-- **61 equipment markers** in 7 process categories. Each has an info card with key facts, a search box, show/hide per category, and an "explored" counter.
-- **"How cement is made" drawer** (the tab on the right):
-  - 12 chapters from the quarry to the stack.
-  - A clickable flow diagram.
-  - Every reaction: calcination, clinker phases, combustion, SNCR and hydration.
-  - A kiln temperature chart.
-  - Every equipment chip flies the 3D camera to that equipment.
-  - Each chapter's thumbnail is rendered live from the model.
-- **Minimap and compass** (heading-up; click it to travel), coordinates, and shareable links (`#poi=kiln_2`, `#cam=…`, `#gta`).
-- **Realtime lighting** by default. **Baked lighting** (Cycles light in lightmaps) is a toggle under Layers.
-- **GTA VI look** (on by default): red/white stack, palms, brighter plumes, warmer grade. Turn it off in Layers to see the plant as modelled. The real chimney is plain concrete.
-- Material-flow animation for the 7 streams, rotating kilns, traffic, tankers and workers.
+---
 
-Keys: `1` `2` `3` modes · `I` icons · `H` menu · `G` guide · `?` help.
+## Using the site
 
-## How the model was made
+**Explore the plant**
+- **Orbit** (key `1`): drag to rotate, scroll to zoom toward the cursor, right-drag or WASD to pan, double-click to re-centre.
+- **Fly** (key `2`): drag to look, WASD to move, Shift to go faster.
+- **Map** (key `3`): a top-down plan view.
+- The **minimap** and **compass** in the corner show where you are; click the minimap to travel.
 
-```
-satellite views + photos  ->  plant_layout.json  ->  Blender generators  ->  Cycles renders
-  (reference only)            (78 units, sized,      (procedural Python,     (hero shots)
-                               confidence-tagged)     no downloaded models)        |
-                                                                                    v
-                                         web viewer  <-  glTF + baked lightmaps  <-  light bake
-```
+**Identify equipment**
+- 61 marked items in 7 groups: quarry & raw materials, raw grinding, kiln lines, coal & firing, clinker & cement mills, silos & dispatch, stacks & utilities.
+- Click a marker or a building to open its info card (drag the card anywhere; click away or press `Esc` to close).
+- Search by name, show or hide groups, and track how many you have explored.
 
-| Path | What it is |
-|---|---|
-| `plant_layout.json` | Source of truth: every unit's position, size, height and rotation, the source images it came from, and a confidence level |
-| `process_flow.json` | The 14 process steps, material streams and labels used by the viewer |
-| `notes/` | Engineering basis (duct sizing, flows), reference catalogue, process flow notes |
-| `generators/` | Procedural Blender builders: units, terrain, details, plant life and the render look |
-| `build_plant.py` | Headless build, render and glTF export |
-| `tools/bake_lightmaps.py` | Bakes Cycles lighting into the viewer's lightmaps and exports the baked glb |
-| `tools/sync_site.py` | Copies the data and model into `viewer/`, so that folder deploys on its own |
-| `viewer/` | The website (three.js, no build step) |
-| `CHANGELOG.md` | Every iteration, with what changed and why |
+**Learn the process**
+- Open **How cement is made** (the tab on the right, or key `G`): 12 chapters from the quarry to the stack.
+- An interactive flow diagram, a kiln temperature profile, the reactions, and a live thumbnail of each area rendered from the 3D model.
+- Every equipment name in the guide flies the camera to that equipment.
 
-### Run the viewer locally
+**Layers**
+- Material flow animation for 7 streams, moving kilns and traffic, labels, trees, and an X-ray view.
+- Realtime lighting by default, with an optional baked-lighting mode.
+- A "GTA VI look" (striped stack, palms, warmer colour) is on by default and can be turned off to see the plant as modelled.
+
+**Share a view**
+Links open the site at a specific place: `#poi=kiln_2` (a piece of equipment), `#ch=kiln` (a guide chapter), `#cam=…` (any camera position, from **Copy link**), `#gta` (the GTA VI-style shot).
+
+Press `?` on the site for the full list of controls.
+
+---
+
+## Run it locally
+
+The site is static HTML and JavaScript with no build step.
 
 ```
 cd viewer
 python -m http.server 8770
 ```
-Open http://localhost:8770 . three.js and fonts load from CDNs, so the first load needs internet.
 
-### Rebuild the model (Blender 5.x)
+Then open http://localhost:8770. three.js and the fonts load from CDNs, so the first load needs an internet connection. Pushing to `main` redeploys the site to GitHub Pages.
 
-1. Download the CC0 sets from [Poly Haven](https://polyhaven.com) into `textures/` (2k JPG; diffuse, normal-GL and roughness maps):
-   - `cracked_concrete_wall`, `gravelly_sand`, `sparse_grass`, `asphalt_02`, `rusty_metal_02`, `corrugated_iron_02`, `aerial_rocks_02`
-   - the 4k EXR HDRI `kloofendal_48d_partly_cloudy_puresky` into `textures/hdri/`
-2. Run these commands in order:
-```
-blender -b --factory-startup -P build_plant.py -- --iter hero --look hero --no-render --export
-blender -b out/cemex_brooksville_hero.blend -P tools/bake_lightmaps.py -- --res 2048 --samples 128
-python tools/sync_site.py
-```
-
-### Deploy
-
-Push to `main`. `.github/workflows/pages.yml` publishes `viewer/` to GitHub Pages. One-time setup: Settings → Pages → Source: **GitHub Actions**.
-
-## Credits
-
-- **Claude** (Anthropic): read the satellite images and photos, built the plant layout, the procedural Blender generators, the light bake, the website and the process guide.
-- **Don Dyer** and other Google Maps / Street View contributors: the real-life photos of the plant that made the details possible.
-- **Google Earth Pro** and **Google Maps Street View**: satellite and street-level imagery, used for reference only and not included in this repo.
-- **CarryisLive**: the GTA VI stream where I spotted the plant.
-- **Rockstar Games**: GTA VI (frame © Rockstar, shown for commentary).
-- **[jeanropke's GTA VI interactive map](https://jeanropke.github.io/GTAVIMap/)**: inspiration for the map-style interface.
-- **[Poly Haven](https://polyhaven.com)**: CC0 textures and the HDRI sky.
-- **Blender** Cycles and **three.js**.
+---
 
 ## Accuracy
 
-This is a fan and education project, **not affiliated with CEMEX or Rockstar Games**.
+This is an independent educational project. **It is not affiliated with CEMEX or Rockstar Games.**
 
-- **The model:** it interprets public imagery. Dimensions and equipment are estimates, each tagged with a confidence level in `plant_layout.json`, and are not plant data.
-- **Process figures** (temperatures, ratios, energy use) are typical industry values.
+- The layout, sizes and equipment are estimates made from public imagery. They are not plant data and should not be used for engineering.
+- Temperatures, ratios and energy figures are typical values for modern dry-process plants.
+- The red and white stack is part of the optional GTA VI look; the real stack is plain concrete.
 
-## Contact
+## Credits
 
-**Dev Sharma · ChemE Simplified**. [LinkedIn](https://www.linkedin.com/in/sdevcheme) · [chemesimplified@gmail.com](mailto:chemesimplified@gmail.com)
+- **Claude** (Anthropic): plant layout, procedural 3D model, lighting bake, website and process guide.
+- **Don Dyer** and other Google Maps and Street View contributors: the public photos of the plant used as visual reference.
+- **Google Earth Pro** and **Google Maps Street View**: satellite and street-level imagery, used for reference only and not included in this repository.
+- **Rockstar Games**: *Grand Theft Auto VI*. The gameplay frame on the site is © Rockstar Games and is shown for commentary.
+- **CarryisLive**: the GTA VI stream the gameplay frame comes from.
+- **[jeanropke's GTA VI interactive map](https://jeanropke.github.io/GTAVIMap/)**: inspiration for the map-style interface.
+- **[Poly Haven](https://polyhaven.com)**: CC0 textures and HDRI sky.
+- **[Blender](https://www.blender.org)** (Cycles) and **[three.js](https://threejs.org)**.
 
-Code: MIT (see `LICENSE`).
+## Author
+
+**Dev Sharma · ChemE Simplified**
+[LinkedIn](https://www.linkedin.com/in/sdevcheme) · [chemesimplified@gmail.com](mailto:chemesimplified@gmail.com) · [GitHub](https://github.com/sdev4268)
+
+Code is released under the MIT License (see `LICENSE`). Third-party images and the GTA VI frame are not covered by it.

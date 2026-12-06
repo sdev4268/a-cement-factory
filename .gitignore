@@ -17,3 +17,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# reel production files (personal, includes third-party reference images)
+reel/
