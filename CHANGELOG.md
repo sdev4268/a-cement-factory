@@ -142,3 +142,4 @@
   - Equipment markers are now small dots: icons appear within ~260 m and names only on hover or selection.
   - The info card closes when you click away, change view or press Esc, and can be dragged by its header.
   - Added contact links (LinkedIn, email, GitHub) and a full credits list.
+  - Renamed again to **A Cement Factory**; the repo moved to `sdev4268/a-cement-factory`.

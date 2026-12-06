@@ -1,11 +1,11 @@
-# Vice Cement
+# A Cement Factory
 
 ### A real cement plant I found in GTA VI
 
 **An interactive 3D cement plant you can fly around, and a guide to how cement is made.**
 It's modelled on the CEMEX Brooksville South plant in Florida and built entirely from satellite images and public photos, with Claude.
 
-**▶ Live site: https://sdev4268.github.io/vice-cement/**
+**▶ Live site: https://sdev4268.github.io/a-cement-factory/**
 
 Made by **Dev Sharma · ChemE Simplified**. [LinkedIn](https://www.linkedin.com/in/sdevcheme) · [chemesimplified@gmail.com](mailto:chemesimplified@gmail.com)
 

@@ -3,11 +3,11 @@
 // Chemistry uses cement chemist notation: C = CaO, S = SiO2, A = Al2O3, F = Fe2O3, H = H2O, Ŝ = SO3.
 
 export const SITE = {
-  title: "Vice Cement",
+  title: "A Cement Factory",
   tagline: "A real cement plant I found in GTA VI",
   plant: "Modelled on CEMEX Brooksville South, Florida",
   author: "Dev Sharma · ChemE Simplified",
-  repo: "https://github.com/sdev4268/vice-cement",
+  repo: "https://github.com/sdev4268/a-cement-factory",
   linkedin: "https://www.linkedin.com/in/sdevcheme",
   email: "chemesimplified@gmail.com",
 };
