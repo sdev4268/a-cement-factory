@@ -1,0 +1,9 @@
+{
+ "asphalt": 0.1007,
+ "concrete": 0.4492,
+ "corrugated": 0.0954,
+ "grass": 0.0482,
+ "gravel": 0.1812,
+ "rock": 0.1208,
+ "rust": 0.3058
+}

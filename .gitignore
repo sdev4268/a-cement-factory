@@ -1,0 +1,19 @@
+# Third-party reference material: used to build the model, not ours to redistribute
+refs/
+sat/
+notes/grid/
+
+# Large or regenerable build outputs
+out/
+renders/
+# CC0 Poly Haven sets used by the Blender build: re-download (see README)
+textures/
+*.blend
+*.blend1
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

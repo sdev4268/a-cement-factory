@@ -1,0 +1,3686 @@
+{
+  "meta": {
+    "plant": "CEMEX Brooksville South Cement Plant",
+    "address": "10311 Cement Plant Rd, Brooksville, FL 34601",
+    "latlon_approx": [
+      28.582,
+      -82.431
+    ],
+    "frame": "origin = Line 1 kiln inlet; +x east, +y north; z up; metres",
+    "calibration": {
+      "image": "sat/v2_tiles/v2_tiles/00_overview.jpg",
+      "m_per_px": 0.33,
+      "screen_up_heading_deg": 63.0,
+      "origin_px": [
+        690,
+        490
+      ]
+    },
+    "rotation_convention": "rotation_deg = local +x axis angle CCW from east. Plant grid (v2 screen axes) = -63.0 deg.",
+    "units_note": "dims_m = [length along local x, width along local y]; for conveyors/kilns/rail p0_m/p1_m = [x,y,z]."
+  },
+  "open_questions": [
+    "Line 1 vs Line 2 assignment: north tower (twin-string, rust riser) taken as Line 2. Swap if you know otherwise.",
+    "Exact stack height (135 m assumed) and preheater heights (115 / 95 m) are estimates, not measured.",
+    "Coal A-frame shed centre is off the edge of v2; placed from R1/R2 offsets (low confidence).",
+    "Rail siding, quarry lakes and crusher positions are rough (outside the detailed imagery).",
+    "Kiln 1 shell is hidden under a roof; axis inferred from the shelter."
+  ],
+  "units": [
+    {
+      "id": "preheater_2",
+      "type": "preheater",
+      "position_m": [
+        49.1,
+        41.7
+      ],
+      "dims_m": [
+        30,
+        26
+      ],
+      "height_m": 115,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "kiln_2",
+        "raw_mill_2"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "v6",
+        "ref_03",
+        "ref_09",
+        "ref_05"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        645,
+        300
+      ],
+      "stages": 5,
+      "strings": 2,
+      "calciner": true,
+      "notes": "Line 2 (newer, taller). Twin-string cyclones + rust-coloured riser/calciner top visible in v2 and v6. Height is a typical-size estimate checked against obliques."
+    },
+    {
+      "id": "kiln_2",
+      "type": "kiln",
+      "position_m": [
+        42.8,
+        -8.2
+      ],
+      "dims_m": [
+        48.3,
+        4.2
+      ],
+      "height_m": 12.0,
+      "rotation_deg": -77.2,
+      "p0_m": [
+        37.4,
+        15.3,
+        12.0
+      ],
+      "p1_m": [
+        48.1,
+        -31.8,
+        9.0
+      ],
+      "connects_to": [
+        "cooler_2"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "notes/grid/z_kiln2end.jpg"
+      ],
+      "confidence": "high",
+      "px_v2": [
+        [
+          700,
+          368
+        ],
+        [
+          842,
+          404
+        ]
+      ],
+      "dia_m": 4.2,
+      "tyres": 3,
+      "notes": "Reddish shell with tyres clearly visible top-down. Visible length ~48 m; height of axis estimated."
+    },
+    {
+      "id": "cooler_2",
+      "type": "cooler",
+      "position_m": [
+        56.8,
+        -41.0
+      ],
+      "dims_m": [
+        20,
+        25
+      ],
+      "height_m": 22,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "conv_main_ns"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "notes/grid/z_kiln2end.jpg"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        879,
+        393
+      ],
+      "notes": "Clad building at kiln-2 discharge end."
+    },
+    {
+      "id": "kiln2_shelter",
+      "type": "building",
+      "subtype": "open_shed",
+      "position_m": [
+        47.8,
+        -13.8
+      ],
+      "dims_m": [
+        38,
+        12
+      ],
+      "height_m": 14,
+      "rotation_deg": -80.4,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        793,
+        380
+      ],
+      "notes": "Long roof alongside kiln 2; function unclear."
+    },
+    {
+      "id": "preheater_1",
+      "type": "preheater",
+      "position_m": [
+        -11.9,
+        16.1
+      ],
+      "dims_m": [
+        26,
+        24
+      ],
+      "height_m": 95,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "kiln_1",
+        "raw_mill_1"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "v6",
+        "ref_03",
+        "ref_10"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        630,
+        500
+      ],
+      "stages": 4,
+      "strings": 1,
+      "calciner": false,
+      "notes": "Line 1 (1986). Cyclones laid out in a row in v2. Shorter than Line 2 in v6/ref_03."
+    },
+    {
+      "id": "kiln_1",
+      "type": "kiln",
+      "position_m": [
+        10.2,
+        -29.9
+      ],
+      "dims_m": [
+        63.3,
+        4.0
+      ],
+      "height_m": 11.0,
+      "rotation_deg": -71.1,
+      "p0_m": [
+        0.0,
+        -0.0,
+        11.0
+      ],
+      "p1_m": [
+        20.5,
+        -59.9,
+        8.0
+      ],
+      "connects_to": [
+        "cooler_1"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "notes/grid/z_kiln1end.jpg"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        [
+          690,
+          490
+        ],
+        [
+          880,
+          517
+        ]
+      ],
+      "dia_m": 4.0,
+      "tyres": 3,
+      "notes": "Runs under a long gable shelter, shell not directly visible. Axis follows the shelter roof. ORIGIN = this p0."
+    },
+    {
+      "id": "kiln1_shelter",
+      "type": "building",
+      "subtype": "open_shed",
+      "position_m": [
+        15.0,
+        -36.8
+      ],
+      "dims_m": [
+        63,
+        15
+      ],
+      "height_m": 16,
+      "rotation_deg": -75.5,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1",
+        "notes/grid/z_kiln1end.jpg"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        810,
+        500
+      ],
+      "notes": "Long gable roof over kiln 1."
+    },
+    {
+      "id": "cooler_1",
+      "type": "cooler",
+      "position_m": [
+        22.1,
+        -66.5
+      ],
+      "dims_m": [
+        16,
+        18
+      ],
+      "height_m": 18,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "conv_main_ns"
+      ],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        900,
+        522
+      ]
+    },
+    {
+      "id": "raw_mill_2",
+      "type": "building",
+      "subtype": "vertical_roller_mill",
+      "position_m": [
+        25.3,
+        74.0
+      ],
+      "dims_m": [
+        14,
+        14
+      ],
+      "height_m": 45,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "preheater_2"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "ref_08"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        525,
+        320
+      ],
+      "notes": "Round separator top with Y-ducts (matches ref_08 drone view)."
+    },
+    {
+      "id": "raw_mill_1",
+      "type": "building",
+      "subtype": "vertical_roller_mill",
+      "position_m": [
+        -31.3,
+        39.6
+      ],
+      "dims_m": [
+        14,
+        14
+      ],
+      "height_m": 40,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "preheater_1"
+      ],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        540,
+        520
+      ]
+    },
+    {
+      "id": "white_box",
+      "type": "building",
+      "subtype": "process_building",
+      "position_m": [
+        -45.4,
+        -3.1
+      ],
+      "dims_m": [
+        20,
+        26
+      ],
+      "height_m": 45,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "ref_05",
+        "v6"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        636,
+        617
+      ],
+      "notes": "Tall plain white box south of Line 1 tower. Probably raw-mill/baghouse house."
+    },
+    {
+      "id": "ph2_aux_bldg",
+      "type": "building",
+      "position_m": [
+        66.5,
+        43.9
+      ],
+      "dims_m": [
+        24,
+        16
+      ],
+      "height_m": 25,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        663,
+        250
+      ]
+    },
+    {
+      "id": "stack",
+      "type": "stack",
+      "position_m": [
+        -105.1,
+        117.6
+      ],
+      "dims_m": [
+        13,
+        8
+      ],
+      "height_m": 115,
+      "rotation_deg": 0,
+      "connects_to": [],
+      "source_images": [
+        "c11",
+        "c13",
+        "ref_02",
+        "ref_08",
+        "ref_10",
+        "ref_12",
+        "ref_13",
+        "ref_18",
+        "v1",
+        "v2",
+        "v3",
+        "v5"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        228,
+        612
+      ],
+      "base_d": 13,
+      "top_d": 8,
+      "notes": "Plain concrete chimney. Footprint from v2 (top ring) adjusted toward hall edge. Height estimated: well above every tower in refs 08/12/13. it01: 135->115 m (v3 stack/tower ratio 0.73 vs render 0.88).",
+      "galleries": [
+        0.35,
+        0.95
+      ]
+    },
+    {
+      "id": "power_boiler_esp",
+      "type": "bag_filter",
+      "subtype": "main_baghouse",
+      "position_m": [
+        -80.6,
+        47.8
+      ],
+      "dims_m": [
+        46,
+        35
+      ],
+      "height_m": 30,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "flue_duct",
+        "substation"
+      ],
+      "source_images": [
+        "c11",
+        "c12",
+        "c13",
+        "ref_02",
+        "ref_05",
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        450,
+        642
+      ],
+      "notes": "Ribbed roof with rusty trusses; hoppers visible from the south (ref_05). Captive coal power block. it05: close-ups c11-c13 show a pulse-jet baghouse (hopper row, rust pulse headers on roof), not a boiler house. The captive power-plant boiler is not identified in the imagery.",
+      "hoppers": 10
+    },
+    {
+      "id": "flue_duct",
+      "type": "conveyor",
+      "subtype": "duct",
+      "position_m": [
+        -94.0,
+        92.8
+      ],
+      "dims_m": [
+        46.2,
+        4.5
+      ],
+      "height_m": 24.0,
+      "rotation_deg": 113.7,
+      "p0_m": [
+        -84.7,
+        71.7,
+        24.0
+      ],
+      "p1_m": [
+        -103.3,
+        114.0,
+        24.0
+      ],
+      "connects_to": [
+        "stack"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "v3"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        [
+          380,
+          620
+        ],
+        [
+          240,
+          612
+        ]
+      ],
+      "notes": "Round duct bridge ESP -> stack, visible in v2/v3."
+    },
+    {
+      "id": "substation",
+      "type": "substation",
+      "position_m": [
+        -16.2,
+        -155.7
+      ],
+      "dims_m": [
+        87,
+        35
+      ],
+      "height_m": 12,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "ref_16"
+      ],
+      "confidence": "high",
+      "px_v2": [
+        1088,
+        748
+      ]
+    },
+    {
+      "id": "long_hall",
+      "type": "shed",
+      "subtype": "gable_hall",
+      "position_m": [
+        -207.3,
+        116.4
+      ],
+      "dims_m": [
+        339.5,
+        42
+      ],
+      "height_m": 24,
+      "rotation_deg": 199.0,
+      "p0_m": [
+        -46.8,
+        171.7,
+        0
+      ],
+      "p1_m": [
+        -367.8,
+        61.1,
+        0
+      ],
+      "connects_to": [
+        "conv_hall_rawmill_a",
+        "conv_hall_rawmill_b",
+        "conv_hall_line1"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "R3",
+        "v3",
+        "v5",
+        "ref_08"
+      ],
+      "confidence": "high",
+      "px_v2": [
+        [
+          162,
+          380
+        ],
+        [
+          19,
+          1399
+        ]
+      ],
+      "ridge_height_m": 24,
+      "notes": "Length 339.5 m and axis 251 deg from R3 ruler. Raw-material storage ('Cement Plant Warehouse' label in v5)."
+    },
+    {
+      "id": "west_storage_shed",
+      "type": "shed",
+      "subtype": "gable_hall",
+      "position_m": [
+        51.6,
+        118.9
+      ],
+      "dims_m": [
+        39,
+        61
+      ],
+      "height_m": 28,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "v7"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        440,
+        187
+      ],
+      "notes": "Large gable building NNW of Line 2 tower. Additive/gypsum storage (function guessed)."
+    },
+    {
+      "id": "coal_shed",
+      "type": "shed",
+      "subtype": "aframe",
+      "position_m": [
+        174.6,
+        31.6
+      ],
+      "dims_m": [
+        75,
+        38
+      ],
+      "height_m": 24,
+      "rotation_deg": -26,
+      "connects_to": [
+        "transfer_tower"
+      ],
+      "source_images": [
+        "v2",
+        "R1",
+        "R2",
+        "ref_13",
+        "ref_18",
+        "v5",
+        "v7"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        845,
+        -25
+      ],
+      "notes": "Red steel A-frame trusses over black coal pile, tripper gallery on ridge. Centre is off the top of v2; placed from R1/R2 offsets to the transfer tower (59-89 m, heading 1-19 deg). Long axis 116 deg from v2 roof edge + R2."
+    },
+    {
+      "id": "transfer_tower",
+      "type": "building",
+      "subtype": "transfer_tower",
+      "position_m": [
+        148.3,
+        -34.4
+      ],
+      "dims_m": [
+        9,
+        13
+      ],
+      "height_m": 35,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "conv_main_ns",
+        "conv_east_gallery",
+        "conv_ne"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "R2",
+        "v3",
+        "v4",
+        "ref_01",
+        "ref_17"
+      ],
+      "confidence": "high",
+      "px_v2": [
+        987,
+        137
+      ]
+    },
+    {
+      "id": "coal_mill_bldg",
+      "type": "building",
+      "position_m": [
+        89.1,
+        -68.7
+      ],
+      "dims_m": [
+        24,
+        35
+      ],
+      "height_m": 45,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "ref_01",
+        "ref_17"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        998,
+        344
+      ],
+      "notes": "Tall grey clad box next to the coal yard. Function guessed (coal mill)."
+    },
+    {
+      "id": "east_gable_bldg",
+      "type": "building",
+      "position_m": [
+        100.2,
+        -91.9
+      ],
+      "dims_m": [
+        25,
+        18
+      ],
+      "height_m": 20,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        1076,
+        346
+      ]
+    },
+    {
+      "id": "finish_mill_a",
+      "type": "building",
+      "subtype": "cement_mill_hall",
+      "position_m": [
+        -26.6,
+        -56.9
+      ],
+      "dims_m": [
+        51,
+        40
+      ],
+      "height_m": 38,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "c12",
+        "c14",
+        "ref_05",
+        "v1",
+        "v2",
+        "v4"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        807,
+        640
+      ],
+      "roof_monitors": 2
+    },
+    {
+      "id": "finish_mill_b",
+      "type": "building",
+      "subtype": "cement_mill_hall",
+      "position_m": [
+        -55.0,
+        -81.0
+      ],
+      "dims_m": [
+        78,
+        33
+      ],
+      "height_m": 24,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "c12",
+        "c14",
+        "v1",
+        "v2",
+        "v4"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        833,
+        750
+      ],
+      "roof_monitors": 3
+    },
+    {
+      "id": "finish_mill_c",
+      "type": "building",
+      "subtype": "cement_mill_hall",
+      "position_m": [
+        -11.6,
+        -91.4
+      ],
+      "dims_m": [
+        29,
+        32
+      ],
+      "height_m": 30,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "ref_16"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        921,
+        647
+      ]
+    },
+    {
+      "id": "silo_s1",
+      "type": "silo",
+      "position_m": [
+        89.9,
+        -124.2
+      ],
+      "dims_m": [
+        26,
+        26
+      ],
+      "height_m": 55,
+      "rotation_deg": 0,
+      "connects_to": [
+        "conv_s1_to_group"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "v5",
+        "v6",
+        "ref_01",
+        "ref_17"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1149,
+        418
+      ],
+      "dia_m": 26,
+      "cone": false,
+      "notes": "Clinker silo with roof structure; fed by truss conveyor from the west."
+    },
+    {
+      "id": "silo_g1",
+      "type": "silo",
+      "position_m": [
+        76.1,
+        -163.8
+      ],
+      "dims_m": [
+        21,
+        21
+      ],
+      "height_m": 50,
+      "rotation_deg": 0,
+      "connects_to": [
+        "bulk_terminal"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "v5",
+        "v6",
+        "ref_14",
+        "ref_15"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1237,
+        510
+      ],
+      "dia_m": 21,
+      "cone": false,
+      "notes": "Cement silo, 2x2 cluster."
+    },
+    {
+      "id": "silo_g2",
+      "type": "silo",
+      "position_m": [
+        85.5,
+        -182.4
+      ],
+      "dims_m": [
+        19,
+        19
+      ],
+      "height_m": 50,
+      "rotation_deg": 0,
+      "connects_to": [
+        "bulk_terminal"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "v5",
+        "v6",
+        "ref_14",
+        "ref_15"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1300,
+        510
+      ],
+      "dia_m": 19,
+      "cone": false,
+      "notes": "Cement silo, 2x2 cluster."
+    },
+    {
+      "id": "silo_g3",
+      "type": "silo",
+      "position_m": [
+        58.6,
+        -170.9
+      ],
+      "dims_m": [
+        20,
+        20
+      ],
+      "height_m": 50,
+      "rotation_deg": 0,
+      "connects_to": [
+        "bulk_terminal"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "v5",
+        "v6",
+        "ref_14",
+        "ref_15"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1232,
+        567
+      ],
+      "dia_m": 20,
+      "cone": false,
+      "notes": "Cement silo, 2x2 cluster."
+    },
+    {
+      "id": "silo_g4",
+      "type": "silo",
+      "position_m": [
+        66.7,
+        -188.3
+      ],
+      "dims_m": [
+        18,
+        18
+      ],
+      "height_m": 50,
+      "rotation_deg": 0,
+      "connects_to": [
+        "bulk_terminal"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "v5",
+        "v6",
+        "ref_14",
+        "ref_15"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1290,
+        569
+      ],
+      "dia_m": 18,
+      "cone": false,
+      "notes": "Cement silo, 2x2 cluster."
+    },
+    {
+      "id": "silo_s2",
+      "type": "silo",
+      "position_m": [
+        113.1,
+        -199.4
+      ],
+      "dims_m": [
+        23,
+        23
+      ],
+      "height_m": 60,
+      "rotation_deg": 0,
+      "connects_to": [
+        "bulk_terminal"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "v6",
+        "ref_15"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1384,
+        459
+      ],
+      "dia_m": 23,
+      "cone": false
+    },
+    {
+      "id": "silo_s5",
+      "type": "silo",
+      "position_m": [
+        67.0,
+        -219.5
+      ],
+      "dims_m": [
+        24,
+        24
+      ],
+      "height_m": 58,
+      "rotation_deg": 0,
+      "connects_to": [
+        "bulk_terminal"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "v5"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1375,
+        611
+      ],
+      "dia_m": 24,
+      "cone": false
+    },
+    {
+      "id": "twin_silo_a",
+      "type": "silo",
+      "position_m": [
+        16.7,
+        -106.3
+      ],
+      "dims_m": [
+        8.5,
+        8.5
+      ],
+      "height_m": 45,
+      "rotation_deg": 0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "ref_16",
+        "ref_02"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1000,
+        591
+      ],
+      "dia_m": 8.5,
+      "cone": true
+    },
+    {
+      "id": "twin_silo_b",
+      "type": "silo",
+      "position_m": [
+        20.8,
+        -114.2
+      ],
+      "dims_m": [
+        8.5,
+        8.5
+      ],
+      "height_m": 45,
+      "rotation_deg": 0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1",
+        "v4",
+        "ref_16",
+        "ref_02"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1027,
+        591
+      ],
+      "dia_m": 8.5,
+      "cone": true
+    },
+    {
+      "id": "clarifier",
+      "type": "silo",
+      "subtype": "open_tank",
+      "position_m": [
+        17.8,
+        -162.8
+      ],
+      "dims_m": [
+        17,
+        17
+      ],
+      "height_m": 4,
+      "rotation_deg": 0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1",
+        "v5"
+      ],
+      "confidence": "high",
+      "px_v2": [
+        1154,
+        666
+      ],
+      "dia_m": 17,
+      "cone": false
+    },
+    {
+      "id": "small_tank",
+      "type": "silo",
+      "subtype": "tank",
+      "position_m": [
+        5.6,
+        -133.1
+      ],
+      "dims_m": [
+        7,
+        7
+      ],
+      "height_m": 8,
+      "rotation_deg": 0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1057,
+        658
+      ],
+      "dia_m": 7,
+      "cone": false
+    },
+    {
+      "id": "dust_collector",
+      "type": "dust_collector",
+      "position_m": [
+        42.4,
+        -215.4
+      ],
+      "dims_m": [
+        10,
+        6
+      ],
+      "height_m": 32,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "ref_04",
+        "v2",
+        "v5"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        1330,
+        672
+      ],
+      "notes": "Twin-cone collector on blue steel frame (ref_04). Position = lattice structure near the silo group; guess."
+    },
+    {
+      "id": "bulk_terminal",
+      "type": "building",
+      "subtype": "multi_gable_hall",
+      "position_m": [
+        99.0,
+        -245.9
+      ],
+      "dims_m": [
+        59,
+        62
+      ],
+      "height_m": 14,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1",
+        "v3",
+        "v5"
+      ],
+      "confidence": "high",
+      "px_v2": [
+        1490,
+        561
+      ],
+      "notes": "'Cemex Brooksville South Cement Bulk' label. Packing/bulk loading. it05: c2 shows a warehouse with CEMEX blue/white/red stripe and a truck yard (mixers, dump trucks, loaders)."
+    },
+    {
+      "id": "bulk_office",
+      "type": "building",
+      "position_m": [
+        128.0,
+        -279.6
+      ],
+      "dims_m": [
+        13,
+        15
+      ],
+      "height_m": 8,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1621,
+        529
+      ]
+    },
+    {
+      "id": "silo_yard_shed",
+      "type": "building",
+      "position_m": [
+        95.9,
+        -206.3
+      ],
+      "dims_m": [
+        9,
+        9
+      ],
+      "height_m": 6,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        1379,
+        515
+      ]
+    },
+    {
+      "id": "clarifier_bldg",
+      "type": "building",
+      "position_m": [
+        13.4,
+        -151.3
+      ],
+      "dims_m": [
+        8,
+        13
+      ],
+      "height_m": 8,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        1117,
+        662
+      ]
+    },
+    {
+      "id": "admin_office",
+      "type": "building",
+      "position_m": [
+        -181.4,
+        43.5
+      ],
+      "dims_m": [
+        18,
+        7
+      ],
+      "height_m": 6,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1",
+        "v7"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        323,
+        920
+      ]
+    },
+    {
+      "id": "maint_shed",
+      "type": "building",
+      "position_m": [
+        -159.1,
+        41.9
+      ],
+      "dims_m": [
+        15,
+        7
+      ],
+      "height_m": 6,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        358,
+        862
+      ]
+    },
+    {
+      "id": "warehouse_s",
+      "type": "building",
+      "position_m": [
+        -141.8,
+        -0.8
+      ],
+      "dims_m": [
+        12,
+        12
+      ],
+      "height_m": 7,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        497,
+        874
+      ]
+    },
+    {
+      "id": "reservoir",
+      "type": "silo",
+      "subtype": "open_tank_red_rim",
+      "position_m": [
+        327.9,
+        -251.1
+      ],
+      "dims_m": [
+        35,
+        35
+      ],
+      "height_m": 3,
+      "rotation_deg": 0,
+      "connects_to": [],
+      "source_images": [
+        "v1",
+        "v3",
+        "v4",
+        "v7"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        1819,
+        -50
+      ],
+      "dia_m": 35,
+      "cone": false,
+      "notes": "Circular pond with red rim, NE of the plant. Converted from v1 coordinates."
+    },
+    {
+      "id": "conv_quarry_trestle",
+      "type": "conveyor",
+      "position_m": [
+        136.4,
+        152.4
+      ],
+      "dims_m": [
+        166.4,
+        3.5
+      ],
+      "height_m": 22.0,
+      "rotation_deg": -84.9,
+      "p0_m": [
+        129.0,
+        235.3,
+        6.0
+      ],
+      "p1_m": [
+        143.8,
+        69.6,
+        22.0
+      ],
+      "connects_to": [
+        "conv_quarry_upper"
+      ],
+      "source_images": [
+        "R2",
+        "c10",
+        "c5",
+        "c9",
+        "v2",
+        "v3"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        [
+          232,
+          -182
+        ],
+        [
+          700,
+          6
+        ]
+      ],
+      "notes": "Long straight incoming conveyor from the NW (R2: ~264 m total). Far end off-frame.",
+      "subtype": "hooded"
+    },
+    {
+      "id": "conv_quarry_upper",
+      "type": "conveyor",
+      "position_m": [
+        148.2,
+        21.0
+      ],
+      "dims_m": [
+        97.5,
+        3.5
+      ],
+      "height_m": 32.0,
+      "rotation_deg": -84.9,
+      "p0_m": [
+        143.8,
+        69.6,
+        22.0
+      ],
+      "p1_m": [
+        152.5,
+        -27.5,
+        32.0
+      ],
+      "connects_to": [
+        "transfer_tower"
+      ],
+      "source_images": [
+        "c10",
+        "c5",
+        "c9",
+        "ref_01",
+        "ref_17",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        [
+          700,
+          6
+        ],
+        [
+          974,
+          116
+        ]
+      ],
+      "notes": "Upper section of the NW incoming conveyor, on steel trestles. it01: piers moved to the ENE bridge.",
+      "subtype": "hooded"
+    },
+    {
+      "id": "conv_bridge_ene",
+      "type": "conveyor",
+      "subtype": "rail_viaduct",
+      "position_m": [
+        207.9,
+        -3.8
+      ],
+      "dims_m": [
+        121.4,
+        3.5
+      ],
+      "height_m": 12,
+      "rotation_deg": 27.3,
+      "p0_m": [
+        153.9,
+        -31.6,
+        12.0
+      ],
+      "p1_m": [
+        261.8,
+        24.1,
+        7.0
+      ],
+      "connects_to": [
+        "transfer_tower"
+      ],
+      "source_images": [
+        "c7",
+        "ref_01",
+        "ref_17",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        [
+          987,
+          118
+        ],
+        [
+          985,
+          -250
+        ]
+      ],
+      "notes": "it05: close-up c7 shows a steel truss RAIL viaduct on concrete piers carrying coal cars into the coal yard (was modelled as a conveyor bridge)."
+    },
+    {
+      "id": "conv_main_ns",
+      "type": "conveyor",
+      "position_m": [
+        73.2,
+        -60.5
+      ],
+      "dims_m": [
+        145.9,
+        3.5
+      ],
+      "height_m": 32.0,
+      "rotation_deg": 198.4,
+      "p0_m": [
+        142.4,
+        -37.4,
+        32.0
+      ],
+      "p1_m": [
+        4.0,
+        -83.5,
+        28.0
+      ],
+      "connects_to": [
+        "finish_mill_c"
+      ],
+      "source_images": [
+        "R2",
+        "c10",
+        "c5",
+        "c9",
+        "ref_02",
+        "ref_03",
+        "ref_18",
+        "v1",
+        "v2"
+      ],
+      "confidence": "high",
+      "px_v2": [
+        [
+          987,
+          157
+        ],
+        [
+          921,
+          594
+        ]
+      ],
+      "notes": "R2 ruler runs along this gallery (248 deg).",
+      "subtype": "hooded"
+    },
+    {
+      "id": "conv_east_gallery",
+      "type": "conveyor",
+      "position_m": [
+        145.4,
+        -88.1
+      ],
+      "dims_m": [
+        84.5,
+        3.0
+      ],
+      "height_m": 22.0,
+      "rotation_deg": -61.4,
+      "p0_m": [
+        125.2,
+        -51.0,
+        20.0
+      ],
+      "p1_m": [
+        165.7,
+        -125.2,
+        22.0
+      ],
+      "connects_to": [
+        "conv_s_feed"
+      ],
+      "source_images": [
+        "c10",
+        "c5",
+        "c9",
+        "v1",
+        "v2"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        [
+          1000,
+          222
+        ],
+        [
+          1256,
+          215
+        ]
+      ],
+      "subtype": "hooded"
+    },
+    {
+      "id": "conv_s_feed",
+      "type": "conveyor",
+      "position_m": [
+        119.6,
+        -136.8
+      ],
+      "dims_m": [
+        85.2,
+        3.0
+      ],
+      "height_m": 50.0,
+      "rotation_deg": 192.6,
+      "p0_m": [
+        161.2,
+        -127.5,
+        22.0
+      ],
+      "p1_m": [
+        78.1,
+        -146.1,
+        50.0
+      ],
+      "connects_to": [
+        "silo_g1"
+      ],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        [
+          1256,
+          230
+        ],
+        [
+          1192,
+          480
+        ]
+      ]
+    },
+    {
+      "id": "conv_ne",
+      "type": "conveyor",
+      "position_m": [
+        134.1,
+        -62.6
+      ],
+      "dims_m": [
+        66.0,
+        2.5
+      ],
+      "height_m": 30.0,
+      "rotation_deg": -129.8,
+      "p0_m": [
+        155.2,
+        -37.2,
+        30.0
+      ],
+      "p1_m": [
+        113.0,
+        -88.0,
+        18.0
+      ],
+      "connects_to": [
+        "east_gable_bldg"
+      ],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        [
+          1004,
+          122
+        ],
+        [
+          1083,
+          306
+        ]
+      ]
+    },
+    {
+      "id": "conv_coal_to_kilns",
+      "type": "conveyor",
+      "position_m": [
+        103.3,
+        -10.3
+      ],
+      "dims_m": [
+        67.9,
+        3.0
+      ],
+      "height_m": 32.0,
+      "rotation_deg": -41.9,
+      "p0_m": [
+        78.1,
+        12.4,
+        15.0
+      ],
+      "p1_m": [
+        128.6,
+        -33.0,
+        32.0
+      ],
+      "connects_to": [
+        "transfer_tower"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "ref_18"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        [
+          764,
+          262
+        ],
+        [
+          956,
+          188
+        ]
+      ]
+    },
+    {
+      "id": "conv_s1_feed",
+      "type": "conveyor",
+      "position_m": [
+        71.2,
+        -91.8
+      ],
+      "dims_m": [
+        50.3,
+        4.0
+      ],
+      "height_m": 55.0,
+      "rotation_deg": -66.0,
+      "p0_m": [
+        61.0,
+        -68.9,
+        35.0
+      ],
+      "p1_m": [
+        81.5,
+        -114.8,
+        55.0
+      ],
+      "connects_to": [
+        "silo_s1"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "ref_01",
+        "ref_17"
+      ],
+      "confidence": "high",
+      "px_v2": [
+        [
+          960,
+          420
+        ],
+        [
+          1112,
+          428
+        ]
+      ],
+      "notes": "Big truss gallery to the clinker silo top."
+    },
+    {
+      "id": "conv_s1_to_group",
+      "type": "conveyor",
+      "position_m": [
+        80.1,
+        -139.3
+      ],
+      "dims_m": [
+        30.4,
+        3.0
+      ],
+      "height_m": 55.0,
+      "rotation_deg": -122.3,
+      "p0_m": [
+        88.2,
+        -126.5,
+        55.0
+      ],
+      "p1_m": [
+        72.0,
+        -152.2,
+        50.0
+      ],
+      "connects_to": [
+        "silo_g1"
+      ],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        [
+          1153,
+          426
+        ],
+        [
+          1200,
+          505
+        ]
+      ]
+    },
+    {
+      "id": "conv_s2_feed",
+      "type": "conveyor",
+      "position_m": [
+        95.1,
+        -189.6
+      ],
+      "dims_m": [
+        27.4,
+        3.0
+      ],
+      "height_m": 60.0,
+      "rotation_deg": -24.3,
+      "p0_m": [
+        82.6,
+        -183.9,
+        40.0
+      ],
+      "p1_m": [
+        107.6,
+        -195.2,
+        60.0
+      ],
+      "connects_to": [
+        "silo_s2"
+      ],
+      "source_images": [
+        "v2",
+        "v1",
+        "v6"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        [
+          1300,
+          520
+        ],
+        [
+          1365,
+          468
+        ]
+      ]
+    },
+    {
+      "id": "conv_hall_rawmill_a",
+      "type": "conveyor",
+      "position_m": [
+        -5.0,
+        118.8
+      ],
+      "dims_m": [
+        104.0,
+        3.0
+      ],
+      "height_m": 25.0,
+      "rotation_deg": -64.8,
+      "p0_m": [
+        -27.1,
+        165.8,
+        15.0
+      ],
+      "p1_m": [
+        17.2,
+        71.7,
+        25.0
+      ],
+      "connects_to": [
+        "raw_mill_2"
+      ],
+      "source_images": [
+        "c10",
+        "c5",
+        "c9",
+        "v1",
+        "v2"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        [
+          205,
+          335
+        ],
+        [
+          520,
+          345
+        ]
+      ],
+      "subtype": "hooded"
+    },
+    {
+      "id": "conv_hall_rawmill_b",
+      "type": "conveyor",
+      "position_m": [
+        -10.8,
+        108.4
+      ],
+      "dims_m": [
+        117.5,
+        3.0
+      ],
+      "height_m": 20.0,
+      "rotation_deg": -67.8,
+      "p0_m": [
+        -33.0,
+        162.8,
+        12.0
+      ],
+      "p1_m": [
+        11.4,
+        54.0,
+        20.0
+      ],
+      "connects_to": [
+        "raw_mill_2"
+      ],
+      "source_images": [
+        "c10",
+        "c5",
+        "c9",
+        "v1",
+        "v2"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        [
+          205,
+          355
+        ],
+        [
+          560,
+          385
+        ]
+      ],
+      "subtype": "hooded"
+    },
+    {
+      "id": "conv_hall_line1",
+      "type": "conveyor",
+      "position_m": [
+        -37.6,
+        77.0
+      ],
+      "dims_m": [
+        106.8,
+        3.0
+      ],
+      "height_m": 30.0,
+      "rotation_deg": -97.4,
+      "p0_m": [
+        -30.7,
+        129.9,
+        10.0
+      ],
+      "p1_m": [
+        -44.5,
+        24.0,
+        30.0
+      ],
+      "connects_to": [
+        "raw_mill_1"
+      ],
+      "source_images": [
+        "c10",
+        "c5",
+        "c9",
+        "v1",
+        "v2"
+      ],
+      "confidence": "med",
+      "px_v2": [
+        [
+          297,
+          394
+        ],
+        [
+          564,
+          577
+        ]
+      ],
+      "subtype": "hooded"
+    },
+    {
+      "id": "conv_hall_west",
+      "type": "conveyor",
+      "position_m": [
+        -168.4,
+        151.2
+      ],
+      "dims_m": [
+        33.4,
+        2.5
+      ],
+      "height_m": 8.0,
+      "rotation_deg": 107.4,
+      "p0_m": [
+        -163.4,
+        135.3,
+        8.0
+      ],
+      "p1_m": [
+        -173.4,
+        167.2,
+        8.0
+      ],
+      "connects_to": [],
+      "source_images": [
+        "v2",
+        "v1"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        [
+          100,
+          745
+        ],
+        [
+          0,
+          728
+        ]
+      ],
+      "notes": "Leaves frame to the NNW."
+    },
+    {
+      "id": "rail_siding",
+      "type": "rail",
+      "position_m": [
+        240.3,
+        26.2
+      ],
+      "dims_m": [
+        247.6,
+        4
+      ],
+      "height_m": 0,
+      "rotation_deg": -84.1,
+      "p0_m": [
+        227.6,
+        149.3,
+        0
+      ],
+      "p1_m": [
+        253.1,
+        -97.0,
+        0
+      ],
+      "connects_to": [],
+      "source_images": [
+        "v3",
+        "v4",
+        "v7",
+        "ref_10",
+        "ref_04"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        [
+          600,
+          -330
+        ],
+        [
+          1300,
+          -60
+        ]
+      ],
+      "hopper_cars": 18,
+      "notes": "Hopper cars seen on far horizon (v3/v4) and by the plant (ref_10). Position is a guess NE of the coal yard."
+    },
+    {
+      "id": "crusher_quarry",
+      "type": "building",
+      "subtype": "crusher",
+      "position_m": [
+        265.3,
+        -346.3
+      ],
+      "dims_m": [
+        14,
+        10
+      ],
+      "height_m": 15,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "conv_quarry_trestle"
+      ],
+      "source_images": [
+        "ref_07",
+        "R2",
+        "v2"
+      ],
+      "confidence": "low",
+      "px_v2": [
+        1990,
+        250
+      ],
+      "notes": "Representative primary crusher at the ESE quarry edge."
+    },
+    {
+      "id": "raw_meal_silo_2",
+      "type": "silo",
+      "position_m": [
+        22.0,
+        40.0
+      ],
+      "dims_m": [
+        14,
+        14
+      ],
+      "height_m": 55,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "preheater_2"
+      ],
+      "source_images": [
+        "c12",
+        "c13"
+      ],
+      "confidence": "low",
+      "dia_m": 14,
+      "notes": "Raw-meal / homogenising silo between the towers (c13 r2_c3)."
+    },
+    {
+      "id": "raw_meal_silo_1",
+      "type": "silo",
+      "position_m": [
+        5.0,
+        40.0
+      ],
+      "dims_m": [
+        12,
+        12
+      ],
+      "height_m": 50,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "preheater_1"
+      ],
+      "source_images": [
+        "c12",
+        "c13"
+      ],
+      "confidence": "low",
+      "dia_m": 12,
+      "subtype": null,
+      "notes": "Rust-stained concrete raw-meal silo (c12 r1_c2)."
+    },
+    {
+      "id": "kiln_feed_elev_2",
+      "type": "elevator",
+      "position_m": [
+        34.4,
+        34.2
+      ],
+      "dims_m": [
+        2.6,
+        1.6
+      ],
+      "height_m": 118,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "preheater_2"
+      ],
+      "source_images": [
+        "eng_basis",
+        "c13"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "kiln_feed_elev_1",
+      "type": "elevator",
+      "position_m": [
+        0.6,
+        22.5
+      ],
+      "dims_m": [
+        2.6,
+        1.6
+      ],
+      "height_m": 98,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "preheater_1"
+      ],
+      "source_images": [
+        "eng_basis",
+        "c13"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "raw_mill_bf_2",
+      "type": "bag_filter",
+      "position_m": [
+        40.0,
+        80.0
+      ],
+      "dims_m": [
+        22,
+        12
+      ],
+      "height_m": 22,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "raw_mill_2"
+      ],
+      "source_images": [
+        "c6",
+        "c8",
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "cooler_bf_2",
+      "type": "bag_filter",
+      "position_m": [
+        78.0,
+        -48.0
+      ],
+      "dims_m": [
+        20,
+        10
+      ],
+      "height_m": 22,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "cooler_2"
+      ],
+      "source_images": [
+        "eng_basis",
+        "c6"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "cooler_bf_1",
+      "type": "bag_filter",
+      "position_m": [
+        38.0,
+        -82.0
+      ],
+      "dims_m": [
+        16,
+        9
+      ],
+      "height_m": 20,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "cooler_1"
+      ],
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "cooler_fan_2",
+      "type": "fan",
+      "position_m": [
+        90.0,
+        -52.0
+      ],
+      "dims_m": [
+        7,
+        4
+      ],
+      "height_m": 6,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "cooler_bf_2"
+      ],
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "cooler_fan_1",
+      "type": "fan",
+      "position_m": [
+        48.0,
+        -88.0
+      ],
+      "dims_m": [
+        6,
+        3.5
+      ],
+      "height_m": 5,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "cooler_bf_1"
+      ],
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "cooler_stack_2",
+      "type": "stack",
+      "position_m": [
+        96.0,
+        -48.0
+      ],
+      "dims_m": [
+        2.6,
+        2.2
+      ],
+      "height_m": 35,
+      "rotation_deg": 0,
+      "connects_to": [],
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low",
+      "base_d": 2.6,
+      "top_d": 2.2
+    },
+    {
+      "id": "cooler_stack_1",
+      "type": "stack",
+      "position_m": [
+        53.0,
+        -84.0
+      ],
+      "dims_m": [
+        2.2,
+        2.0
+      ],
+      "height_m": 30,
+      "rotation_deg": 0,
+      "connects_to": [],
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low",
+      "base_d": 2.2,
+      "top_d": 2.0
+    },
+    {
+      "id": "id_fan_main",
+      "type": "fan",
+      "position_m": [
+        -76.0,
+        66.0
+      ],
+      "dims_m": [
+        9,
+        5
+      ],
+      "height_m": 8,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "stack"
+      ],
+      "source_images": [
+        "eng_basis",
+        "c12"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "pa_fan_2",
+      "type": "fan",
+      "position_m": [
+        56.0,
+        -27.0
+      ],
+      "dims_m": [
+        4,
+        3
+      ],
+      "height_m": 3.5,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "kiln_2"
+      ],
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "pa_fan_1",
+      "type": "fan",
+      "position_m": [
+        28.0,
+        -56.0
+      ],
+      "dims_m": [
+        4,
+        3
+      ],
+      "height_m": 3.5,
+      "rotation_deg": -63.0,
+      "connects_to": [
+        "kiln_1"
+      ],
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "mill_stack",
+      "type": "stack",
+      "position_m": [
+        -58.0,
+        12.0
+      ],
+      "dims_m": [
+        3.2,
+        3.0
+      ],
+      "height_m": 48,
+      "rotation_deg": 0,
+      "connects_to": [],
+      "source_images": [
+        "c12",
+        "c14"
+      ],
+      "confidence": "med",
+      "base_d": 3.2,
+      "top_d": 3.0,
+      "notes": "Steel vent stack beside the white process box (c12 r1_c3, c14 r1_c1)."
+    },
+    {
+      "id": "fire_water_tank",
+      "type": "silo",
+      "position_m": [
+        -128.0,
+        -12.0
+      ],
+      "dims_m": [
+        14,
+        14
+      ],
+      "height_m": 11,
+      "rotation_deg": -63.0,
+      "connects_to": [],
+      "source_images": [
+        "c11"
+      ],
+      "confidence": "low",
+      "dia_m": 14,
+      "subtype": "tank",
+      "notes": "Domed steel fire-water tank in a fenced yard (c11 r3_c2)."
+    }
+  ],
+  "terrain": {
+    "ground_extent_m": [
+      -900,
+      -700,
+      900,
+      700
+    ],
+    "roads": [
+      {
+        "id": "cement_plant_rd",
+        "width_m": 22,
+        "path_m": [
+          [
+            -353.9,
+            149.3
+          ],
+          [
+            -222.8,
+            -6.1
+          ],
+          [
+            -105.3,
+            -131.4
+          ],
+          [
+            6.3,
+            -241.3
+          ],
+          [
+            154.5,
+            -406.5
+          ],
+          [
+            292.0,
+            -558.6
+          ]
+        ],
+        "source_images": [
+          "v2",
+          "R1",
+          "R2"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "water_channels": [
+      {
+        "id": "canal",
+        "width_m": 12,
+        "path_m": [
+          [
+            102.0,
+            -25.8
+          ],
+          [
+            112.6,
+            -57.4
+          ],
+          [
+            130.7,
+            -103.8
+          ],
+          [
+            147.3,
+            -150.9
+          ],
+          [
+            159.3,
+            -181.8
+          ],
+          [
+            175.9,
+            -228.9
+          ],
+          [
+            188.0,
+            -263.5
+          ],
+          [
+            183.7,
+            -280.5
+          ],
+          [
+            158.7,
+            -304.3
+          ],
+          [
+            139.7,
+            -325.1
+          ],
+          [
+            132.5,
+            -339.9
+          ],
+          [
+            137.0,
+            -359.8
+          ],
+          [
+            156.4,
+            -387.0
+          ]
+        ],
+        "source_images": [
+          "v2",
+          "v1",
+          "ref_15"
+        ],
+        "confidence": "high"
+      },
+      {
+        "id": "ditch_parking",
+        "width_m": 6,
+        "path_m": [
+          [
+            -149.6,
+            64.5
+          ],
+          [
+            -138.1,
+            37.0
+          ],
+          [
+            -131.4,
+            10.8
+          ],
+          [
+            -123.9,
+            -15.0
+          ],
+          [
+            -119.3,
+            -27.5
+          ]
+        ],
+        "source_images": [
+          "v2"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "lakes": [
+      {
+        "id": "quarry_lake_s",
+        "center_m": [
+          57.3,
+          -548.6
+        ],
+        "radii_m": [
+          140,
+          95
+        ],
+        "rotation_deg": -63.0,
+        "source_images": [
+          "R2",
+          "v7",
+          "v6",
+          "ref_08"
+        ],
+        "confidence": "low",
+        "notes": "Turquoise flooded quarry SSW across the road. Converted from R2 offsets."
+      },
+      {
+        "id": "quarry_lake_w",
+        "center_m": [
+          -445.9,
+          213.6
+        ],
+        "radii_m": [
+          220,
+          120
+        ],
+        "rotation_deg": -63.0,
+        "source_images": [
+          "v6",
+          "ref_08",
+          "ref_15"
+        ],
+        "confidence": "low",
+        "notes": "Larger lakes seen behind the hall in v6/ref_08. Position is a rough guess."
+      }
+    ],
+    "quarry_pits": [
+      {
+        "id": "quarry_east",
+        "center_m": [
+          227.1,
+          -365.8
+        ],
+        "dims_m": [
+          160,
+          120
+        ],
+        "depth_m": 12,
+        "rotation_deg": -63.0,
+        "source_images": [
+          "v2",
+          "R1",
+          "R2",
+          "ref_07"
+        ],
+        "confidence": "low"
+      }
+    ],
+    "paved_areas": [
+      {
+        "id": "main_parking",
+        "center_m": [
+          -106.5,
+          30.9
+        ],
+        "dims_m": [
+          100,
+          38
+        ],
+        "rotation_deg": -63.0,
+        "source_images": [
+          "v2"
+        ],
+        "confidence": "high"
+      },
+      {
+        "id": "coal_yard",
+        "center_m": [
+          143.1,
+          9.9
+        ],
+        "dims_m": [
+          80,
+          50
+        ],
+        "rotation_deg": -63.0,
+        "material": "coal",
+        "source_images": [
+          "v2",
+          "ref_01",
+          "ref_13"
+        ],
+        "confidence": "med"
+      },
+      {
+        "id": "lot_east",
+        "center_m": [
+          111.6,
+          -309.8
+        ],
+        "dims_m": [
+          60,
+          36
+        ],
+        "rotation_deg": -63.0,
+        "source_images": [
+          "v2",
+          "v3"
+        ],
+        "confidence": "med",
+        "px_v2": [
+          1680,
+          615
+        ],
+        "notes": "Staff/contractor lot east of the bulk terminal (cars visible in v2 r3_c5)."
+      },
+      {
+        "id": "lot_ne",
+        "center_m": [
+          148.1,
+          -248.6
+        ],
+        "dims_m": [
+          34,
+          20
+        ],
+        "rotation_deg": -63.0,
+        "source_images": [
+          "v2"
+        ],
+        "confidence": "low",
+        "px_v2": [
+          1565,
+          432
+        ]
+      }
+    ],
+    "pad": {
+      "margin_m": 8,
+      "unit_margin_m": 8,
+      "hull_exclude": [
+        "coal_shed",
+        "long_hall",
+        "west_storage_shed",
+        "stack",
+        "admin_office",
+        "maint_shed",
+        "warehouse_s",
+        "bulk_office",
+        "crusher_quarry",
+        "reservoir",
+        "dust_collector"
+      ],
+      "skip": [
+        "reservoir",
+        "crusher_quarry"
+      ],
+      "notes": "it03: pad = convex hull of the process core (+8 m) plus per-unit pads for outliers, so the pale ground no longer crosses the canal or swallows forest. Conveyors never widen the pad."
+    },
+    "grass_pockets": [
+      {
+        "id": "grass_parking_sw",
+        "poly_m": [
+          [
+            -136.1,
+            38.1
+          ],
+          [
+            -105.3,
+            -25.9
+          ],
+          [
+            -131.8,
+            -39.4
+          ],
+          [
+            -162.5,
+            24.6
+          ]
+        ],
+        "px_v2": [
+          [
+            400,
+            805
+          ],
+          [
+            615,
+            810
+          ],
+          [
+            615,
+            900
+          ],
+          [
+            400,
+            895
+          ]
+        ],
+        "source_images": [
+          "v2",
+          "v3"
+        ],
+        "confidence": "med"
+      },
+      {
+        "id": "grass_bulk_front",
+        "poly_m": [
+          [
+            48.0,
+            -223.7
+          ],
+          [
+            69.0,
+            -264.8
+          ],
+          [
+            42.0,
+            -278.6
+          ],
+          [
+            15.2,
+            -247.8
+          ]
+        ],
+        "px_v2": [
+          [
+            1360,
+            668
+          ],
+          [
+            1500,
+            668
+          ],
+          [
+            1500,
+            760
+          ],
+          [
+            1380,
+            790
+          ]
+        ],
+        "source_images": [
+          "v2",
+          "v3"
+        ],
+        "confidence": "med"
+      },
+      {
+        "id": "grass_road_east",
+        "poly_m": [
+          [
+            68.5,
+            -268.8
+          ],
+          [
+            119.2,
+            -346.7
+          ],
+          [
+            106.0,
+            -357.1
+          ],
+          [
+            50.8,
+            -281.5
+          ]
+        ],
+        "px_v2": [
+          [
+            1510,
+            675
+          ],
+          [
+            1790,
+            645
+          ],
+          [
+            1800,
+            695
+          ],
+          [
+            1520,
+            740
+          ]
+        ],
+        "source_images": [
+          "v2",
+          "v3"
+        ],
+        "confidence": "med"
+      },
+      {
+        "id": "grass_canal_outlet",
+        "poly_m": [
+          [
+            132.5,
+            -343.6
+          ],
+          [
+            168.3,
+            -395.7
+          ],
+          [
+            152.9,
+            -405.4
+          ],
+          [
+            119.3,
+            -354.0
+          ]
+        ],
+        "px_v2": [
+          [
+            1800,
+            605
+          ],
+          [
+            1990,
+            580
+          ],
+          [
+            1995,
+            635
+          ],
+          [
+            1810,
+            655
+          ]
+        ],
+        "source_images": [
+          "v2",
+          "v3"
+        ],
+        "confidence": "med"
+      },
+      {
+        "id": "grass_substation_e",
+        "poly_m": [
+          [
+            11.0,
+            -188.8
+          ],
+          [
+            25.2,
+            -213.1
+          ],
+          [
+            4.7,
+            -234.6
+          ],
+          [
+            -11.7,
+            -206.0
+          ]
+        ],
+        "px_v2": [
+          [
+            1215,
+            720
+          ],
+          [
+            1300,
+            715
+          ],
+          [
+            1330,
+            800
+          ],
+          [
+            1230,
+            805
+          ]
+        ],
+        "source_images": [
+          "v2",
+          "v3"
+        ],
+        "confidence": "med"
+      }
+    ]
+  },
+  "life": {
+    "_note": "Signs of a working plant (generators/life.py + viewer). Parked cars follow lots seen in v2/v3; people, trucks and plumes are illustrative (not observed positions).",
+    "wind_toward_deg": 40,
+    "parking_lots": [
+      {
+        "paved_area": "main_parking",
+        "occupancy": 0.85
+      },
+      {
+        "paved_area": "lot_east",
+        "occupancy": 0.8
+      },
+      {
+        "paved_area": "lot_ne",
+        "occupancy": 0.6
+      }
+    ],
+    "vehicles": [
+      {
+        "kind": "tanker",
+        "position_m": [
+          84,
+          -262
+        ],
+        "heading_deg": 27
+      },
+      {
+        "kind": "tanker",
+        "position_m": [
+          97,
+          -269
+        ],
+        "heading_deg": 27
+      },
+      {
+        "kind": "tanker",
+        "position_m": [
+          60,
+          -300
+        ],
+        "heading_deg": -47
+      },
+      {
+        "kind": "tanker",
+        "position_m": [
+          -60,
+          -180
+        ],
+        "heading_deg": 133
+      },
+      {
+        "kind": "tanker",
+        "position_m": [
+          30,
+          -262
+        ],
+        "heading_deg": -47
+      },
+      {
+        "kind": "haul_truck",
+        "position_m": [
+          215,
+          -360
+        ],
+        "heading_deg": 30
+      },
+      {
+        "kind": "haul_truck",
+        "position_m": [
+          245,
+          -380
+        ],
+        "heading_deg": -150
+      },
+      {
+        "kind": "loader",
+        "position_m": [
+          138,
+          12
+        ],
+        "heading_deg": -40
+      },
+      {
+        "kind": "loader",
+        "position_m": [
+          -200,
+          110
+        ],
+        "heading_deg": 20
+      },
+      {
+        "kind": "car",
+        "position_m": [
+          -150,
+          -60
+        ],
+        "heading_deg": -47,
+        "colour": "car_white",
+        "body": "pickup"
+      },
+      {
+        "kind": "car",
+        "position_m": [
+          -30,
+          -140
+        ],
+        "heading_deg": -47,
+        "colour": "car_silver",
+        "body": "suv"
+      },
+      {
+        "kind": "mixer",
+        "position_m": [
+          128,
+          -268
+        ],
+        "heading_deg": 27
+      },
+      {
+        "kind": "mixer",
+        "position_m": [
+          134,
+          -276
+        ],
+        "heading_deg": 27
+      },
+      {
+        "kind": "mixer",
+        "position_m": [
+          140,
+          -262
+        ],
+        "heading_deg": -63
+      },
+      {
+        "kind": "dump",
+        "position_m": [
+          146,
+          -285
+        ],
+        "heading_deg": 117
+      },
+      {
+        "kind": "dump",
+        "position_m": [
+          124,
+          -290
+        ],
+        "heading_deg": 27
+      },
+      {
+        "kind": "loader",
+        "position_m": [
+          150,
+          -272
+        ],
+        "heading_deg": 200
+      },
+      {
+        "kind": "tanker",
+        "position_m": [
+          113,
+          -199
+        ],
+        "heading_deg": 27
+      },
+      {
+        "kind": "tanker",
+        "position_m": [
+          76,
+          -164
+        ],
+        "heading_deg": -63
+      }
+    ],
+    "people": [
+      {
+        "position_m": [
+          -181,
+          40
+        ],
+        "count": 6,
+        "radius_m": 10
+      },
+      {
+        "position_m": [
+          -110,
+          30
+        ],
+        "count": 4,
+        "radius_m": 25
+      },
+      {
+        "position_m": [
+          62,
+          28
+        ],
+        "count": 5,
+        "radius_m": 12
+      },
+      {
+        "position_m": [
+          -10,
+          4
+        ],
+        "count": 4,
+        "radius_m": 10
+      },
+      {
+        "position_m": [
+          105,
+          -238
+        ],
+        "count": 4,
+        "radius_m": 15
+      },
+      {
+        "position_m": [
+          145,
+          -28
+        ],
+        "count": 2,
+        "radius_m": 6
+      },
+      {
+        "position_m": [
+          -35,
+          -70
+        ],
+        "count": 4,
+        "radius_m": 15
+      },
+      {
+        "position_m": [
+          -16,
+          -150
+        ],
+        "count": 2,
+        "radius_m": 12
+      },
+      {
+        "position_m": [
+          30,
+          -60
+        ],
+        "count": 3,
+        "radius_m": 10
+      }
+    ],
+    "plumes": [
+      {
+        "unit": "stack",
+        "rise_m": 70,
+        "length_m": 460,
+        "r0_m": 5,
+        "r1_m": 48,
+        "density": 0.05,
+        "note": "power-plant steam/flue plume; operating status not verified"
+      },
+      {
+        "unit": "preheater_2",
+        "rise_m": 28,
+        "length_m": 170,
+        "r0_m": 3.5,
+        "r1_m": 20,
+        "density": 0.035
+      },
+      {
+        "unit": "preheater_1",
+        "rise_m": 22,
+        "length_m": 130,
+        "r0_m": 3,
+        "r1_m": 16,
+        "density": 0.03
+      }
+    ]
+  },
+  "routes": [
+    {
+      "id": "duct_ph2_downcomer",
+      "kind": "duct",
+      "dia_m": 3.2,
+      "pts_m": [
+        [
+          41.6,
+          56.5,
+          108
+        ],
+        [
+          41.6,
+          56.5,
+          40
+        ],
+        [
+          31,
+          68,
+          40
+        ],
+        [
+          31,
+          68,
+          34
+        ]
+      ],
+      "label": "PH2 exhaust downcomer Ø3.2 m",
+      "step": 4,
+      "source_images": [
+        "eng_basis",
+        "c13"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "duct_ph1_downcomer",
+      "kind": "duct",
+      "dia_m": 2.6,
+      "pts_m": [
+        [
+          -18.5,
+          29.1,
+          90
+        ],
+        [
+          -18.5,
+          29.1,
+          38
+        ],
+        [
+          -26,
+          35,
+          38
+        ],
+        [
+          -26,
+          35,
+          32
+        ]
+      ],
+      "label": "PH1 exhaust downcomer Ø2.6 m",
+      "step": 4,
+      "source_images": [
+        "eng_basis",
+        "c13"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "duct_rm2_baghouse",
+      "kind": "duct",
+      "dia_m": 3.4,
+      "pts_m": [
+        [
+          20,
+          78,
+          30
+        ],
+        [
+          -20,
+          78,
+          30
+        ],
+        [
+          -52,
+          62,
+          24
+        ],
+        [
+          -62,
+          56,
+          20
+        ]
+      ],
+      "label": "Raw mill 2 → baghouse Ø3.4 m",
+      "step": 13,
+      "source_images": [
+        "eng_basis",
+        "c12"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "duct_rm1_baghouse",
+      "kind": "duct",
+      "dia_m": 3.0,
+      "pts_m": [
+        [
+          -34,
+          44,
+          30
+        ],
+        [
+          -50,
+          54,
+          26
+        ],
+        [
+          -62,
+          52,
+          20
+        ]
+      ],
+      "label": "Raw mill 1 → baghouse Ø3.0 m",
+      "step": 13,
+      "source_images": [
+        "eng_basis",
+        "c12"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "duct_tad_2",
+      "kind": "duct",
+      "dia_m": 2.4,
+      "mat": "steel_dark",
+      "pts_m": [
+        [
+          53.9,
+          -30.5,
+          14
+        ],
+        [
+          43.3,
+          16.6,
+          22
+        ],
+        [
+          47,
+          30,
+          45
+        ]
+      ],
+      "label": "Tertiary air duct Ø2.4 m (cooler → calciner)",
+      "step": 7,
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "duct_cooler2_bf",
+      "kind": "duct",
+      "dia_m": 2.2,
+      "pts_m": [
+        [
+          60,
+          -44,
+          20
+        ],
+        [
+          68,
+          -46,
+          25
+        ],
+        [
+          68.5,
+          -47,
+          18
+        ]
+      ],
+      "label": "Cooler 2 vent air Ø2.2 m",
+      "step": 7,
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "duct_cooler1_bf",
+      "kind": "duct",
+      "dia_m": 1.8,
+      "pts_m": [
+        [
+          25,
+          -70,
+          16
+        ],
+        [
+          30,
+          -78,
+          20
+        ],
+        [
+          30.5,
+          -80,
+          14
+        ]
+      ],
+      "label": "Cooler 1 vent air Ø1.8 m",
+      "step": 7,
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "duct_coal_hotgas",
+      "kind": "duct",
+      "dia_m": 1.0,
+      "pts_m": [
+        [
+          62,
+          -46,
+          18
+        ],
+        [
+          75,
+          -55,
+          26
+        ],
+        [
+          80,
+          -60,
+          26
+        ]
+      ],
+      "label": "Hot gas to coal mill Ø1.0 m",
+      "step": 9,
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "pipe_pc_kiln2",
+      "kind": "pipe",
+      "dia_m": 0.25,
+      "pts_m": [
+        [
+          82,
+          -58,
+          30
+        ],
+        [
+          60,
+          -40,
+          18
+        ],
+        [
+          50,
+          -33,
+          10
+        ]
+      ],
+      "label": "Pulverised coal → kiln 2 burner",
+      "step": 9,
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "pipe_pc_calciner",
+      "kind": "pipe",
+      "dia_m": 0.25,
+      "pts_m": [
+        [
+          82,
+          -58,
+          32
+        ],
+        [
+          66,
+          -20,
+          32
+        ],
+        [
+          55,
+          30,
+          45
+        ]
+      ],
+      "label": "Pulverised coal → calciner",
+      "step": 9,
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "pipe_pc_kiln1",
+      "kind": "pipe",
+      "dia_m": 0.2,
+      "pts_m": [
+        [
+          80,
+          -72,
+          25
+        ],
+        [
+          30,
+          -66,
+          15
+        ],
+        [
+          21,
+          -60,
+          9
+        ]
+      ],
+      "label": "Pulverised coal → kiln 1 burner",
+      "step": 9,
+      "source_images": [
+        "eng_basis"
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "rack_mill_silos",
+      "kind": "pipe_rack",
+      "pts_m": [
+        [
+          2,
+          -98
+        ],
+        [
+          8,
+          -120
+        ],
+        [
+          50,
+          -140
+        ]
+      ],
+      "height_m": 6,
+      "width_m": 4,
+      "pipes": [
+        0.6,
+        0.3,
+        0.2,
+        0.15
+      ],
+      "label": "Pipe & cable rack",
+      "step": 11,
+      "source_images": [
+        "c1",
+        "c15"
+      ],
+      "confidence": "med"
+    }
+  ]
+}

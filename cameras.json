@@ -1,0 +1,270 @@
+{
+  "_note": "Camera presets. look_heading = compass direction the camera faces (deg), pitch = degrees below horizontal, target = world xyz it looks at. ref = image to compare against; ref_crop = [x0,y0,x1,y1] px of the photo inside a browser screenshot.",
+  "top": {
+    "kind": "ortho_top",
+    "res": [
+      2000,
+      953
+    ],
+    "ref": "sat/v2.jpg"
+  },
+  "obl_N": {
+    "look_heading": 180,
+    "pitch": 45,
+    "dist": 760,
+    "target": [
+      40,
+      -60,
+      20
+    ],
+    "lens": 35,
+    "res": [
+      1600,
+      900
+    ]
+  },
+  "obl_E": {
+    "look_heading": 270,
+    "pitch": 45,
+    "dist": 760,
+    "target": [
+      40,
+      -60,
+      20
+    ],
+    "lens": 35,
+    "res": [
+      1600,
+      900
+    ]
+  },
+  "obl_S": {
+    "look_heading": 0,
+    "pitch": 45,
+    "dist": 760,
+    "target": [
+      40,
+      -60,
+      20
+    ],
+    "lens": 35,
+    "res": [
+      1600,
+      900
+    ]
+  },
+  "obl_W": {
+    "look_heading": 90,
+    "pitch": 45,
+    "dist": 760,
+    "target": [
+      40,
+      -60,
+      20
+    ],
+    "lens": 35,
+    "res": [
+      1600,
+      900
+    ]
+  },
+  "match_v3": {
+    "look_heading": 63,
+    "pitch": 36,
+    "dist": 650,
+    "target": [
+      40,
+      -60,
+      20
+    ],
+    "lens": 35,
+    "res": [
+      1600,
+      762
+    ],
+    "ref": "sat/v3.jpg"
+  },
+  "match_v4": {
+    "look_heading": 55,
+    "pitch": 22,
+    "dist": 430,
+    "target": [
+      40,
+      -50,
+      40
+    ],
+    "lens": 35,
+    "res": [
+      1600,
+      762
+    ],
+    "ref": "sat/v4.jpg"
+  },
+  "match_v5": {
+    "look_heading": 333,
+    "pitch": 42,
+    "dist": 850,
+    "target": [
+      60,
+      -80,
+      20
+    ],
+    "lens": 35,
+    "res": [
+      1600,
+      762
+    ],
+    "ref": "sat/v5.jpg"
+  },
+  "match_v6": {
+    "look_heading": 290,
+    "pitch": 30,
+    "dist": 720,
+    "target": [
+      60,
+      -80,
+      25
+    ],
+    "lens": 35,
+    "res": [
+      1600,
+      762
+    ],
+    "ref": "sat/v6.jpg"
+  },
+  "match_v7": {
+    "look_heading": 145,
+    "pitch": 42,
+    "dist": 700,
+    "target": [
+      50,
+      -80,
+      20
+    ],
+    "lens": 35,
+    "res": [
+      1600,
+      762
+    ],
+    "ref": "sat/v7.jpg"
+  },
+  "drone_ref01": {
+    "kind": "from_point",
+    "location": [
+      104,
+      -118,
+      70
+    ],
+    "look_heading": 12,
+    "pitch": 14,
+    "lens": 20,
+    "res": [
+      760,
+      1010
+    ],
+    "ref": "refs/cemex_brooksville_01.png",
+    "ref_crop": [
+      815,
+      110,
+      1497,
+      1015
+    ],
+    "note": "ref_01 pose not pinned down: the far white tower is likely off-model (quarry side). Placed on silo_s1 roof looking N over the coal yard and ENE bridge."
+  },
+  "hero_golden": {
+    "look_heading": 40,
+    "pitch": 14,
+    "dist": 640,
+    "target": [
+      30,
+      -40,
+      40
+    ],
+    "lens": 40,
+    "res": [
+      1920,
+      1080
+    ],
+    "hero": true
+  },
+  "hero_drone": {
+    "kind": "from_point",
+    "location": [
+      -150,
+      -215,
+      38
+    ],
+    "look_heading": 48,
+    "pitch": 4,
+    "lens": 24,
+    "res": [
+      1920,
+      1080
+    ],
+    "hero": true
+  },
+  "hero_aerial": {
+    "look_heading": 300,
+    "pitch": 32,
+    "dist": 900,
+    "target": [
+      40,
+      -60,
+      20
+    ],
+    "lens": 35,
+    "res": [
+      1920,
+      1080
+    ],
+    "hero": true
+  },
+  "hero_parking": {
+    "kind": "from_point",
+    "location": [
+      -175,
+      -35,
+      22
+    ],
+    "look_heading": 40,
+    "pitch": 12,
+    "lens": 28,
+    "res": [
+      1920,
+      1080
+    ],
+    "hero": true
+  },
+  "hero_towers": {
+    "kind": "from_point",
+    "location": [
+      -190,
+      -70,
+      75
+    ],
+    "look_heading": 58,
+    "pitch": 10,
+    "lens": 30,
+    "res": [
+      1920,
+      1080
+    ],
+    "hero": true
+  },
+  "hero_coalyard": {
+    "kind": "from_point",
+    "location": [
+      270,
+      -110,
+      55
+    ],
+    "look_heading": 322,
+    "pitch": 9,
+    "lens": 28,
+    "res": [
+      1920,
+      1080
+    ],
+    "hero": true
+  }
+}

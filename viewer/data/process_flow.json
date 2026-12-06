@@ -1,0 +1,491 @@
+{
+ "_note": "Process-flow overlay for viewer/index.html. Steps label units from plant_layout.json. Streams are animated paths. Waypoints: 'unit_id' (top of unit), 'unit_id@0.5' (fraction of height), 'conv:id' (conveyor p0 then p1), 'conv:id:rev' (p1 then p0), 'kiln:id:in' / 'kiln:id:out', or [x, y, z] world metres. Stream legs marked schematic follow no modelled conveyor; the real route is not identified in the imagery. Route features (ducts, pipes, racks) from plant_layout.json \"routes\" are labelled in the viewer by their own label/step fields.",
+ "steps": [
+  {
+   "n": 1,
+   "name": "Quarry & primary crushing",
+   "units": [
+    "crusher_quarry"
+   ],
+   "what": "Limestone is drilled and blasted from the white quarry benches, hauled, and crushed to under ~100 mm at the quarry crusher."
+  },
+  {
+   "n": 2,
+   "name": "Overland conveying",
+   "units": [
+    "conv_quarry_trestle",
+    "conv_quarry_upper",
+    "transfer_tower"
+   ],
+   "what": "Crushed stone travels on long truss conveyors and the pier bridge to the transfer tower, which splits it to storage and to the cement mills.",
+   "label_units": [
+    "conv_quarry_trestle",
+    "transfer_tower"
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Raw storage & pre-blending",
+   "units": [
+    "long_hall",
+    "west_storage_shed"
+   ],
+   "what": "Stacker/reclaimer halls lay limestone down in layers with clay, sand and iron correctives, so the reclaimed feed is chemically even."
+  },
+  {
+   "n": 4,
+   "name": "Raw grinding",
+   "units": [
+    "raw_mill_1",
+    "raw_mill_2",
+    "raw_meal_silo_1",
+    "raw_meal_silo_2",
+    "raw_mill_bf_2"
+   ],
+   "what": "Vertical roller mills dry and grind the blend to raw meal (about 90 µm), using hot kiln exhaust gas for drying."
+  },
+  {
+   "n": 5,
+   "name": "Preheating & precalcining",
+   "units": [
+    "preheater_1",
+    "preheater_2",
+    "kiln_feed_elev_1",
+    "kiln_feed_elev_2"
+   ],
+   "what": "Raw meal falls through cyclone stages against rising kiln gas. The calciner drives off most of the CO₂ (CaCO₃ → CaO), reaching ~900 °C before the kiln."
+  },
+  {
+   "n": 6,
+   "name": "Clinkering (rotary kiln)",
+   "units": [
+    "kiln_1",
+    "kiln_2",
+    "pa_fan_1",
+    "pa_fan_2"
+   ],
+   "what": "The inclined rotating kiln heats the meal to ~1450 °C. It partly melts and forms the clinker minerals C₃S and C₂S."
+  },
+  {
+   "n": 7,
+   "name": "Clinker cooling",
+   "units": [
+    "cooler_1",
+    "cooler_2",
+    "cooler_bf_1",
+    "cooler_bf_2",
+    "cooler_fan_1",
+    "cooler_fan_2",
+    "cooler_stack_1",
+    "cooler_stack_2"
+   ],
+   "what": "Grate coolers quench the clinker to ~100 °C. The hot air goes back to the kiln and calciner as combustion air."
+  },
+  {
+   "n": 8,
+   "name": "Clinker storage",
+   "units": [
+    "silo_s1"
+   ],
+   "what": "Cooled clinker is conveyed to the large clinker silo, which buffers kiln output from mill demand."
+  },
+  {
+   "n": 9,
+   "name": "Coal handling & firing",
+   "units": [
+    "rail_siding",
+    "coal_shed",
+    "coal_mill_bldg",
+    "conv_bridge_ene"
+   ],
+   "what": "Coal arrives by rail and is stored under the A-frame shed. It is ground to a fine powder and blown into the kiln burner and calciner."
+  },
+  {
+   "n": 10,
+   "name": "Cement grinding",
+   "units": [
+    "finish_mill_a",
+    "finish_mill_b",
+    "finish_mill_c"
+   ],
+   "what": "Ball mills grind clinker with ~5% gypsum (setting control) and limestone into finished cement."
+  },
+  {
+   "n": 11,
+   "name": "Cement storage",
+   "units": [
+    "silo_g1",
+    "silo_g2",
+    "silo_g3",
+    "silo_g4",
+    "silo_s2",
+    "silo_s5",
+    "twin_silo_a",
+    "twin_silo_b"
+   ],
+   "what": "Cement is air-slid and elevated into concrete silos, kept apart by product type.",
+   "label_units": [
+    "silo_g3",
+    "silo_s2",
+    "silo_s5",
+    "twin_silo_a"
+   ]
+  },
+  {
+   "n": 12,
+   "name": "Dispatch & truck yard",
+   "units": [
+    "bulk_terminal",
+    "bulk_office"
+   ],
+   "what": "Bulk tankers load under the silos and terminal, then leave by Cement Plant Rd.",
+   "label_units": [
+    "bulk_terminal"
+   ]
+  },
+  {
+   "n": 13,
+   "name": "Gas cleaning, stacks & power",
+   "units": [
+    "power_boiler_esp",
+    "id_fan_main",
+    "flue_duct",
+    "stack",
+    "mill_stack",
+    "substation"
+   ],
+   "what": "Kiln and raw-mill exhaust is filtered in the main pulse-jet baghouse and drawn by the ID fan up the 115 m concrete stack. The substation feeds the plant. The captive power-plant boiler is not identifiable in the imagery.",
+   "label_units": [
+    "power_boiler_esp",
+    "id_fan_main",
+    "stack",
+    "mill_stack",
+    "substation"
+   ]
+  },
+  {
+   "n": 14,
+   "name": "Dust collection & utilities",
+   "units": [
+    "dust_collector",
+    "fire_water_tank"
+   ],
+   "what": "Baghouses and cyclone collectors capture dust at transfer points, mills and silo tops."
+  }
+ ],
+ "streams": [
+  {
+   "id": "limestone",
+   "name": "Crushed limestone",
+   "color": "#29b6f6",
+   "paths": [
+    {
+     "pts": [
+      "crusher_quarry@0.8",
+      [
+       129.0,
+       235.3,
+       6.0
+      ],
+      "conv:conv_quarry_trestle",
+      "conv:conv_quarry_upper",
+      "transfer_tower"
+     ],
+     "schematic_legs": [
+      0
+     ]
+    },
+    {
+     "pts": [
+      "transfer_tower",
+      "west_storage_shed",
+      [
+       -46.8,
+       171.7,
+       24.0
+      ],
+      [
+       -207.3,
+       116.4,
+       26.0
+      ]
+     ],
+     "schematic_legs": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "pts": [
+      "transfer_tower",
+      "conv:conv_main_ns",
+      "finish_mill_c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "raw_meal",
+   "name": "Raw mix → raw meal",
+   "color": "#ffca28",
+   "paths": [
+    {
+     "pts": [
+      [
+       -27.1,
+       165.8,
+       15.0
+      ],
+      "conv:conv_hall_rawmill_a",
+      "raw_mill_2",
+      "preheater_2"
+     ],
+     "schematic_legs": [
+      2
+     ]
+    },
+    {
+     "pts": [
+      "conv:conv_hall_line1",
+      "raw_mill_1",
+      "preheater_1"
+     ],
+     "schematic_legs": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hot_meal",
+   "name": "Hot meal / burning clinker",
+   "color": "#ff5722",
+   "paths": [
+    {
+     "pts": [
+      "preheater_2@0.12",
+      "kiln:kiln_2:in",
+      "kiln:kiln_2:out",
+      "cooler_2@0.7"
+     ]
+    },
+    {
+     "pts": [
+      "preheater_1@0.12",
+      "kiln:kiln_1:in",
+      "kiln:kiln_1:out",
+      "cooler_1@0.7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clinker",
+   "name": "Clinker",
+   "color": "#ab47bc",
+   "paths": [
+    {
+     "pts": [
+      "cooler_2@0.5",
+      "conv:conv_s1_feed",
+      "silo_s1"
+     ]
+    },
+    {
+     "pts": [
+      "cooler_1@0.5",
+      [
+       61.0,
+       -68.9,
+       35.0
+      ]
+     ],
+     "schematic_legs": [
+      0
+     ]
+    },
+    {
+     "pts": [
+      "silo_s1@0.3",
+      "finish_mill_c",
+      "finish_mill_a"
+     ],
+     "schematic_legs": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cement",
+   "name": "Cement",
+   "color": "#66bb6a",
+   "paths": [
+    {
+     "pts": [
+      "finish_mill_c",
+      "twin_silo_a",
+      "silo_g3",
+      "silo_g1"
+     ],
+     "schematic_legs": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "pts": [
+      "silo_g4@0.2",
+      "silo_s5@0.2",
+      "bulk_terminal@0.6",
+      [
+       154.5,
+       -406.5,
+       3.0
+      ]
+     ],
+     "schematic_legs": [
+      0,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coal",
+   "name": "Coal / fuel",
+   "color": "#8d6e63",
+   "paths": [
+    {
+     "pts": [
+      [
+       240.3,
+       26.2,
+       4.0
+      ],
+      "coal_shed@0.5",
+      "transfer_tower",
+      "conv:conv_coal_to_kilns:rev",
+      "kiln:kiln_2:out"
+     ],
+     "schematic_legs": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "pts": [
+      "transfer_tower",
+      "coal_mill_bldg",
+      "kiln:kiln_1:out"
+     ],
+     "schematic_legs": [
+      0,
+      1
+     ]
+    },
+    {
+     "pts": [
+      "coal_shed@0.5",
+      [
+       -80.6,
+       47.8,
+       30.0
+      ]
+     ],
+     "schematic_legs": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gas",
+   "name": "Hot gas / flue gas",
+   "color": "#cfd8dc",
+   "paths": [
+    {
+     "pts": [
+      "power_boiler_esp",
+      "conv:flue_duct",
+      "stack"
+     ]
+    },
+    {
+     "pts": [
+      "preheater_2",
+      "raw_mill_2"
+     ],
+     "schematic_legs": [
+      0
+     ]
+    },
+    {
+     "pts": [
+      "preheater_1",
+      "raw_mill_1"
+     ],
+     "schematic_legs": [
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "labels": {
+  "crusher_quarry": "Primary crusher",
+  "conv_quarry_trestle": "Quarry conveyor",
+  "conv_quarry_upper": "Quarry conveyor (upper)",
+  "transfer_tower": "Transfer tower",
+  "conv_bridge_ene": "Rail viaduct (coal cars)",
+  "long_hall": "Raw material storage hall",
+  "west_storage_shed": "Additive storage shed",
+  "raw_mill_1": "Raw mill – Line 1 (VRM)",
+  "raw_mill_2": "Raw mill – Line 2 (VRM)",
+  "preheater_1": "Preheater tower – Line 1",
+  "preheater_2": "Preheater + calciner – Line 2",
+  "kiln_1": "Rotary kiln – Line 1",
+  "kiln_2": "Rotary kiln – Line 2",
+  "cooler_1": "Clinker cooler – Line 1",
+  "cooler_2": "Clinker cooler – Line 2",
+  "silo_s1": "Clinker silo",
+  "rail_siding": "Rail siding (coal cars)",
+  "coal_shed": "A-frame coal shed",
+  "coal_mill_bldg": "Coal mill",
+  "finish_mill_a": "Cement mill A",
+  "finish_mill_b": "Cement mill hall B",
+  "finish_mill_c": "Cement mill C",
+  "silo_g3": "Cement silos",
+  "silo_s2": "Cement silo",
+  "silo_s5": "Cement silo",
+  "twin_silo_a": "Twin cement silos",
+  "bulk_terminal": "Warehouse & truck yard",
+  "bulk_office": "Weighbridge / office",
+  "power_boiler_esp": "Main baghouse (kiln + raw mill)",
+  "flue_duct": "Flue duct",
+  "stack": "Main stack 115 m",
+  "substation": "Substation",
+  "dust_collector": "Twin-cone dust collector",
+  "id_fan_main": "Main ID fan",
+  "mill_stack": "Mill vent stack",
+  "raw_meal_silo_1": "Raw meal silo – Line 1",
+  "raw_meal_silo_2": "Raw meal / blending silo – Line 2",
+  "raw_mill_bf_2": "Raw mill bag filter",
+  "kiln_feed_elev_1": "Kiln feed elevator – L1",
+  "kiln_feed_elev_2": "Kiln feed elevator – L2",
+  "pa_fan_1": "Primary air fan – L1",
+  "pa_fan_2": "Primary air fan – L2",
+  "cooler_bf_1": "Cooler bag filter – L1",
+  "cooler_bf_2": "Cooler bag filter – L2",
+  "cooler_fan_1": "Cooler exhaust fan – L1",
+  "cooler_fan_2": "Cooler exhaust fan – L2",
+  "cooler_stack_1": "Cooler stack – L1",
+  "cooler_stack_2": "Cooler stack – L2",
+  "fire_water_tank": "Fire-water tank"
+ }
+}

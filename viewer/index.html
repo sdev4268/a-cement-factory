@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vice Cement · a real cement plant I found in GTA VI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fly around a procedural 3D model of a Florida cement plant (modelled on CEMEX Brooksville South), and learn how cement is made, step by step, with the chemistry.">
+<meta property="og:title" content="Vice Cement · a real cement plant I found in GTA VI">
+<meta property="og:description" content="Interactive 3D cement plant + how cement is made. Built from satellite images and photos.">
+<meta property="og:image" content="assets/img/hero_golden.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff5f6d'/><path d='M9 27V9h3v18zM15 27V15h8v12z' fill='%23fff'/><circle cx='12' cy='6' r='3' fill='%23fff' opacity='.7'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="vignette"></div>
+
+<!-- loading screen -->
+<div id="loader">
+  <div class="sunset"><svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" class="skyline" aria-hidden="true"><use href="#skyline"/></svg></div>
+  <div class="ld-in">
+    <div class="ld-k">A real cement plant I found in GTA VI</div>
+    <h1>Vice <span>Cement</span></h1>
+    <div class="ld-bar"><i id="loadBar"></i></div>
+    <div id="loadMsg">Loading</div>
+  </div>
+</div>
+
+<!-- left sidebar (map-site style) -->
+<button id="sideToggle" title="Menu (H)" aria-label="Open menu"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<aside id="side">
+  <header class="brand">
+    <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" class="skyline" aria-hidden="true"><use href="#skyline"/></svg>
+    <button id="sideClose" class="ico" title="Close menu" aria-label="Close menu">×</button>
+    <button id="openStory" class="ico q" title="The story behind this" aria-label="About">?</button>
+    <div class="brand-t"><small>Interactive 3D cement plant</small><h1>Vice Cement</h1><span>A real cement plant I found in GTA&nbsp;VI · Florida</span></div>
+  </header>
+  <div class="side-body">
+    <div class="seg" role="tablist" aria-label="Navigation mode">
+      <button data-mode="orbit" class="on" title="Orbit (1)">Orbit</button><button data-mode="fly" title="Fly (2)">Fly</button><button data-mode="map" title="Map (3)">Map</button>
+    </div>
+    <button id="openGuide" class="guide-btn"><span>How cement is made</span><small>Process, equipment, chemistry →</small></button>
+    <div class="sec">Views</div>
+    <div id="views" class="chips"></div>
+    <div class="sec">Equipment <span class="r"><button id="showAll" class="lnk">Show all</button><button id="hideAll" class="lnk">Hide all</button></span></div>
+    <input id="search" type="search" placeholder="Search equipment… (kiln, silo, stack)" autocomplete="off">
+    <div class="prog"><span id="explored"></span><button id="resetExplored" class="lnk" title="Reset explored">reset</button><div class="bar"><i id="exploredBar"></i></div></div>
+    <div id="cats"></div>
+    <div class="sec">Layers</div>
+    <div class="toggles">
+      <label class="tog"><input type="checkbox" id="lGta"><span>GTA VI look</span><em>striped stack, palms, grade</em></label>
+      <label class="tog"><input type="checkbox" id="lBaked"><span>Baked lighting</span><em>Cycles light in lightmaps</em></label>
+      <label class="tog"><input type="checkbox" id="lLabels"><span>Equipment icons</span></label>
+      <label class="tog"><input type="checkbox" id="lFlow"><span>Material flows</span></label>
+      <label class="tog"><input type="checkbox" id="lLife"><span>Plumes, traffic &amp; people</span></label>
+      <label class="tog"><input type="checkbox" id="lTrees"><span>Trees</span></label>
+    </div>
+    <div id="streamsBox" class="hide">
+      <div class="sec">Material streams</div>
+      <div id="streams"></div>
+      <label class="tog sm"><input type="checkbox" id="lXray"><span>Show flows through walls</span></label>
+    </div>
+    <footer class="side-f">
+      <div class="by">Made by <b>Dev Sharma</b> · ChemE Simplified</div>
+      <div class="contact">
+        <a href="https://www.linkedin.com/in/sdevcheme" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M3.6 5.9H1.2V15h2.4zM2.4 1.3a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM15 9.7c0-2.5-.6-4-3.4-4-1.3 0-2.2.7-2.6 1.4V5.9H6.7V15h2.4v-4.5c0-1.2.2-2.3 1.7-2.3s1.5 1.4 1.5 2.4V15H15z"/></svg>LinkedIn</a>
+        <a href="mailto:chemesimplified@gmail.com"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 5 6-5"/></svg>Email</a>
+        <a href="https://github.com/sdev4268/vice-cement" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg>GitHub</a>
+      </div>
+      <button id="share" class="lnk">Copy link to this view</button> · <button class="lnk" onclick="document.getElementById('help').classList.toggle('show')">Controls</button> · <button class="lnk" id="openCredits">Credits</button>
+      <p>Fan + education project. Not affiliated with CEMEX or Rockstar Games.</p>
+    </footer>
+  </div>
+</aside>
+
+<!-- right drawer: how cement is made -->
+<button id="drawerTab" aria-label="How cement is made"><span>How cement is made</span></button>
+<aside id="drawer" aria-label="How cement is made">
+  <header class="d-h">
+    <div><small>The guide</small><h1>How cement is made</h1></div>
+    <button id="drawerClose" class="ico" aria-label="Close guide">×</button>
+  </header>
+  <nav id="toc" class="chips"></nav>
+  <div id="dBody"></div>
+</aside>
+
+<!-- HUD -->
+<div id="hud">
+  <canvas id="minimap" width="400" height="400" title="Click to travel"></canvas>
+  <button id="north" title="Face north">N↑</button>
+  <div id="coords"></div>
+</div>
+<div id="hint"></div>
+<div id="toast"></div>
+<div id="help">
+  <div class="help-in">
+    <h2>Controls</h2>
+    <table>
+      <tr><th colspan="2">Orbit (1)</th></tr>
+      <tr><td>Left-drag</td><td>Rotate around the focus point</td></tr><tr><td>Right-drag / WASD / arrows</td><td>Pan over the ground</td></tr>
+      <tr><td>Wheel</td><td>Zoom toward the cursor</td></tr><tr><td>Q / E · R / F</td><td>Turn · tilt</td></tr><tr><td>Double-click</td><td>Move the focus point there</td></tr>
+      <tr><th colspan="2">Fly (2)</th></tr>
+      <tr><td>Drag</td><td>Look around</td></tr><tr><td>WASD · Space/E · C/Q</td><td>Move · up · down</td></tr><tr><td>Shift · Wheel</td><td>Sprint · change speed</td></tr>
+      <tr><th colspan="2">Map (3) and general</th></tr>
+      <tr><td>Click icon / building</td><td>Equipment card</td></tr><tr><td>Minimap click</td><td>Travel there</td></tr>
+      <tr><td>I · H · G · Esc · ?</td><td>Icons · menu · guide · close · this help</td></tr>
+    </table>
+    <button class="big" onclick="document.getElementById('help').classList.remove('show')">Got it</button>
+  </div>
+</div>
+
+<!-- shared skyline silhouette: palms + cement plant (stack, preheater tower, silos) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="160"><stop offset="0" stop-color="#2b1d52"/><stop offset=".45" stop-color="#c3417a"/><stop offset=".78" stop-color="#ff8c5a"/><stop offset="1" stop-color="#ffc977"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe39a"/><stop offset="1" stop-color="#ff6a6a"/></linearGradient>
+    <symbol id="skyline" viewBox="0 0 400 160">
+      <rect width="400" height="160" fill="url(#sky)"/>
+      <circle cx="262" cy="104" r="44" fill="url(#sun)"/>
+      <g fill="url(#sky)"><rect x="210" y="92" width="110" height="3"/><rect x="210" y="102" width="110" height="4"/><rect x="210" y="113" width="110" height="5"/><rect x="210" y="125" width="110" height="6"/></g>
+      <g fill="#1a1030" opacity=".92">
+        <path d="M118 160V40l3-1 3 1v120z"/><path d="M126 36c6-10 22-16 34-12 10-8 28-4 32 6 12 0 18 10 10 16" fill="#fff" opacity=".22"/>
+        <path d="M150 160v-74h10v-10h12v-14h14v14h8v20h10v64z"/><path d="M204 160v-34h12v34zM218 160v-40h12v40zM232 160v-28h10v28z"/>
+        <path d="M176 62c4-8 14-12 22-8 8-6 20-2 22 6" fill="#fff" opacity=".18"/>
+        <path d="M0 160v-10h400v10z"/>
+        <path d="M42 160c2-22 4-44 10-66" stroke="#1a1030" stroke-width="3" fill="none"/><path d="M52 94c-10-6-22-4-30 4 10-2 20-2 30-4zm0 0c4-10 14-16 26-14-10 2-18 8-26 14zm0 0c10-2 22 2 28 10-10-4-20-6-28-10zm0 0c-6-8-16-12-26-10 10 2 18 6 26 10zm0 0c-2 10-8 18-16 22 6-6 12-14 16-22z"/>
+        <path d="M74 160c0-16 2-32 6-46" stroke="#1a1030" stroke-width="2.6" fill="none"/><path d="M80 114c-8-5-18-3-24 3 8-1 16-1 24-3zm0 0c3-8 11-12 20-11-8 2-14 6-20 11zm0 0c8-1 17 2 22 8-8-3-16-5-22-8zm0 0c-2 8-6 14-12 17 5-5 9-11 12-17z"/>
+        <path d="M356 160c-2-20-6-38-12-54" stroke="#1a1030" stroke-width="3" fill="none"/><path d="M344 106c10-6 22-4 30 4-10-2-20-2-30-4zm0 0c-4-10-14-16-26-14 10 2 18 8 26 14zm0 0c-10-2-22 2-28 10 10-4 20-6 28-10zm0 0c6-8 16-12 26-10-10 2-18 6-26 10z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
